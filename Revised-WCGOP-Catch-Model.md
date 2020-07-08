@@ -38,6 +38,8 @@ General structure is:
 }
 ```
 
+***
+
 ### Catch Weight Methods
 
 The weight methods used by observers in the field will determine what attributes will be stored in the sub-level catch documents.  These attributes will be used to calculate the total weight for each sub-level catch, as well as the total weight for each dispWmGroup.
@@ -62,7 +64,11 @@ The following are the available weight methods and corresponding catch weight ca
 
 *Need to determine how certain weight methods that use parameters like Observer Total Weight, retained etc will work within suggested design
 
+***
+
 ### Catch Examples Using Different Weight Methods
+
+***
 
 #### Actual Weight - Whole Haul
 This weight method is used primarily with the ZMIS Catch Category in the legacy system and is a sum of all species weight.  Observers use this method when they are able to weigh the entire grouping.  However, some sorted samples may be weighed, but count of fish is not taken (see last wcgop-catch-new):
@@ -131,7 +137,7 @@ This weight method is used primarily with the ZMIS Catch Category in the legacy 
                     "avgWeight": 2.22, // comes from first basket, = 25.6 / 12
                     "baskets": [
                         {
-                            "type": "sorted-basket",
+                            "type": "sorted-basket",  // made these baskets up as an example
                             "weight": 25.6, // made up number,
                             "count": 12 // made up number
                         },
@@ -150,9 +156,8 @@ This weight method is used primarily with the ZMIS Catch Category in the legacy 
 ```
 
 Open Questions:
-* Should the weights be tucked into baskets?  This might make things more seamless with other weight methods...
+* Should the weights always be tucked into baskets?  Even if there's a single basket, it would allow for storing a flexible number of baskets.  In some cases the observer will take a single basket, count and weigh.  In other instances the observer will take multiple, and only count for a single basket.
 * Should be store derived Catch Weight val (sum of all item weights) in the top-level grouping?
-* Do these records ever have "baskets" / CAB / species_comp_baskets?
 * Should add another level that groups by catch num?  Grouping by WM & disposition effectively eliminates the need for catchNum...
 
 Other Notes
@@ -160,15 +165,150 @@ Other Notes
 * Almost always used with ZMIS
 * These may have baskets, which will add up to the sub-level catch weight
 
+***
+
 #### Actual Weight - Subsample
+
+
+***
+
 #### Basket Weight Determination
+The BWD weight method uses "unsorted CATCH ADDITIONAL BASKETS" to calculate the weight of the catch.  This is confusing, as in most cases the catch category is species specific, or ZMIS is used and specific species are identified, so effectively these baskets are sorted.  For example, if ZMIS is used as a catch category in Oracle, species are identified, the catch additional baskets are assumed to consist of only the species specified...
+```js
+{
+    // CS trip 40247, haul 1, catch 1 (SABL)
+    "catches": [
+        {
+            "type": "disp-wm-group",
+            "disposition": "Discarded",
+            "weightMethod": "Basket Weight Determination",
+            "catchWeight": {
+                "value": 1262.72,  // sum of all catch item weights in array below, only one in this example
+                "units": "lbs"
+            },
+            "catchItems": [
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 1,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Anoplopoma fimbria",
+                        "commonNames": ["Sablefish", "Sablefish (Blackcod)"]
+                    },
+                    "fullBasketCount": 17,  //derived value
+                    "avgFullBasketWeight": 70.93, //derived value
+                    "partialBasketWeight": 56.85, //derived value
+                    "weight": 1262.72,  // = 17 * 70.93333333 + 56.85, derived value
+                    "baskets": [  // !!!NOTE: Catch Additional Basket Data appears to be only available for OPTECS-entered data!
+                        {
+                            "type": "unsorted-basket-full",
+                            "weight": 82.9,
+                            "count": 32
+                        },
+                        {
+                            "basketType": "unsorted-basket-full",
+                            "weight": 58.85,
+                            "count": 18
+                        },
+                        {
+                            "basketType": "unsorted-basket-full",
+                            "weight": 71.05,
+                            "count": 28
+                        },
+                        {
+                            "basketType": "unsorted-basket-partial",
+                            "weight": 56.85,
+                            "count": 24
+                        },
+                        {
+                            "basketType": "unsorted-basket-full",
+                        },
+                        {
+                            "basketType": "unsorted-basket-full",
+                        },
+                        {
+                            "basketType": "unsorted-basket-full",
+                        },
+                        {
+                            "basketType": "unsorted-basket-full",
+                        },
+                        {
+                            "basketType": "unsorted-basket-full",
+                        },
+                        {
+                            "basketType": "unsorted-basket-full",
+                        },
+                        {
+                            "basketType": "unsorted-basket-full",
+                        },
+                        {
+                            "basketType": "unsorted-basket-full",
+                        },
+                        {
+                            "basketType": "unsorted-basket-full",
+                        },
+                        {
+                            "basketType": "unsorted-basket-full",
+                        },
+                        {
+                            "basketType": "unsorted-basket-full",
+                        },
+                        {
+                            "basketType": "unsorted-basket-full",
+                        },
+                        {
+                            "basketType": "unsorted-basket-full",
+                        },
+                        {
+                            "basketType": "unsorted-basket-full",
+                        }
+                    ],
+                    "discardReason": "Market"
+                },
+            ]
+        }
+    ]
+}
+```
+#### Open Questions
+* How do we differentiate between "unsorted baskets" from the CATCH_ADDITIONAL_BASKETS table, and species-specific baskets from species comps?
+
+***
+
 #### Obs. Total Catch - Retained
+
+***
+
 #### Other
+
+***
+
 #### Vessel Estimate
-#### Extrapolation
-#### Extrapolation
+
+***
+
+#### Extrapolation (Trawl)
+
+***
+
+#### Extrapolation (Fixed Gear)
+
+***
+
 #### PHLB - Length/Weight
+
+***
+
 #### Tally Sample
+
+***
+
 #### Visual Experience
+
+***
+
 #### Visual Spatial
+
+***
+
 #### PHLB Length Weight Extrapolation
