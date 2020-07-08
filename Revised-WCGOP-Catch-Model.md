@@ -44,8 +44,34 @@ The weight methods used by observers in the field will determine what attributes
 
 The following are the available weight methods and corresponding catch weight calculations:
 
-| Weight Method | WM ID | Equation |
-| ------------- | ------| -------- |
-| Actual Weight | 1 | Direct Entry (No Calculation) |
+| Weight Method | WM ID | Catch Weight Equation | Gear | Description |
+| ------------- | ------| -------- | ----------- | ------------ |
+| Actual Weight | 1 | = SUM(CATCH ITEM WEIGHTS) + SUM(BASKET WEIGHTS) | TRAWL | Sum of all weights taken |
+| Basket Weight Determination | 3 | = AVG(WEIGHT FULL BASKETS) * COUNT(FULL BASKETS) + PARTIAL BASKET WEIGHT | TRAWL | Find average basket weight, apply to unweighed baskets, then total |
+| Obs. Total Catch - Retained | 5 | = OTC - SUM(RETAINED WEIGHT) | TRAWL | Take estimated total for catch and subtract retained |
+| Other | 6 | Direct Entry (No Calculation) | TRAWL & FIXED | |
+| Vessel Estimate | 7 | Direct Entry (No Calculation) | TRAWL | |
+| Extrapolation | 8 | = SUM(CATCH ITEM WEIGHTS) / COUNT(FISH WEIGHED) X COUNT(TOTAL FISH) | TRAWL | Count and weigh subsample, extrapolate out |
+| Extrapolation | 8 | = SUM(CATCH ITEM WEIGHTS) / COUNT(HOOKS SAMPLED) X TOTAL HOOKS SAMPLED | FIXED | |
+| PHLB - Length/Weight | 9 | Length of PHLB converted to weight | TRAWL | Lengths of Halibut taken, then converted w/ ratio |
+| Tally Sample | 13 | TBD | TRAWL | |
+| Visual Experience | 14 | Direct Entry (No Calculation) | TRAWL & FIXED | |
+| Visual Spatial | 15 | = (SUM(CATCH ITEM WEIGHTS) + SUM(BASKET WEIGHTS)) / COUNT(SECTIONS SAMPLED) X COUNT(TOTAL SECTIONS) | TRAWL | |
+| PHLB Length Weight Extrapolation | 19 | TBD | TRAWL | Too many PHLB to lenght all, extrapolate out |
 
+*Need to determine how certain weight methods that use parameters like Observer Total Weight, retained etc will work within suggested design
 
+### Catch Examples Using Different Weight Methods
+
+#### Actual Weight
+#### Basket Weight Determination
+#### Obs. Total Catch - Retained
+#### Other
+#### Vessel Estimate
+#### Extrapolation
+#### Extrapolation
+#### PHLB - Length/Weight
+#### Tally Sample
+#### Visual Experience
+#### Visual Spatial
+#### PHLB Length Weight Extrapolation
