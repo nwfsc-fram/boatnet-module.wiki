@@ -65,6 +65,91 @@ The following are the available weight methods and corresponding catch weight ca
 ### Catch Examples Using Different Weight Methods
 
 #### Actual Weight - Whole Haul
+This weight method is used primarily with the ZMIS Catch Category in the legacy system and is a sum of all species weight.  Observers use this method when they are able to weight the entire grouping.
+
+```js
+{
+    // CS trip 38407, haul 8, ZMIS
+    "catches": [
+        {
+            "type": "disp-wm-group",
+            "disposition": "Discarded",
+            "weightMethod": "Actual Weight - Whole Haul",
+            "catchWeight": {
+                "value": 176.1,  // sum of all catch item weights in array below, store?
+                "units": "lbs"
+            },
+            "catchItems": [
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 1,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Squalus suckleyi",
+                        "commonNames": ["Pacific Spiny Dogfish"]
+                    },
+                    "weight": {
+                        "value": 139.45,
+                        "units": "lbs"
+                    },
+                    "count": 15,
+                    "avgWeight": { //derived value, should we store this?
+                        "value": 9.3,
+                        "units": "lbs"
+                    },
+                    "discardReason": "Market"
+                },
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 1,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Merluccius productus",
+                        "commonNames": ["Pacific Hake"]
+                    },
+                    "weight": {
+                        "value": 3.05,
+                        "units": "lbs"
+                    },
+                    "count": 1,
+                    "avgWeight": { //derived value, should we store this?
+                        "value": 3.05,
+                        "units": "lbs"
+                    },
+                    "discardReason": "Market"
+                },
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 1,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Bathyraja kincaidii",
+                        "commonNames": ["Sandpaper Skate"]
+                    },
+                    "weight": {
+                        "value": 33.6,
+                        "units": "lbs"
+                    },
+                    "count": 17,
+                    "avgWeight": { //derived value, should we store this?
+                        "value": 1.98,
+                        "units": "lbs"
+                    },
+                    "discardReason": "Market"
+                }
+            ]
+        }
+    ]
+}
+```
+
+Open Questions:
+* Should the weights be tucked into baskets?  This might make things more seamless with other weight methods...
+* Should be store derived Catch Weight val (sum of all item weights) in the top-level grouping?
+* Do these records ever have "baskets" / CAB / species_comp_baskets?
+* Should add another level that groups by catch num?  Grouping by WM & disposition effectively eliminates the need for catchNum...
+
+
 #### Actual Weight - Subsample
 #### Basket Weight Determination
 #### Obs. Total Catch - Retained
