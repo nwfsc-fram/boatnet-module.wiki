@@ -46,7 +46,8 @@ The following are the available weight methods and corresponding catch weight ca
 
 | Weight Method | WM ID | Catch Weight Equation | Gear | Description |
 | ------------- | ------| -------- | ----------- | ------------ |
-| Actual Weight | 1 | = SUM(CATCH ITEM WEIGHTS) + SUM(BASKET WEIGHTS) | TRAWL | Sum of all weights taken |
+| Actual Weight - Whole Haul | 20 | = SUM(CATCH ITEM WEIGHTS) + SUM(BASKET WEIGHTS) | TRAWL | Sum of all weights taken |
+| Actual Weight - Subsample | 21 | TBD | TRAWL | |
 | Basket Weight Determination | 3 | = AVG(WEIGHT FULL BASKETS) * COUNT(FULL BASKETS) + PARTIAL BASKET WEIGHT | TRAWL | Find average basket weight, apply to unweighed baskets, then total |
 | Obs. Total Catch - Retained | 5 | = OTC - SUM(RETAINED WEIGHT) | TRAWL | Take estimated total for catch and subtract retained |
 | Other | 6 | Direct Entry (No Calculation) | TRAWL & FIXED | |
@@ -63,7 +64,8 @@ The following are the available weight methods and corresponding catch weight ca
 
 ### Catch Examples Using Different Weight Methods
 
-#### Actual Weight
+#### Actual Weight - Whole Haul
+#### Actual Weight - Subsample
 #### Basket Weight Determination
 #### Obs. Total Catch - Retained
 #### Other
