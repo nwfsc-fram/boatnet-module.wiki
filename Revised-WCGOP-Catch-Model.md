@@ -5,7 +5,7 @@ General structure is:
 
 ```js
 {
-    "type": "wcgop-operation",
+    "type": "wcgop-operation",  // parent operation doc
     "operationNum": 1,
     //...
     "catches": [ // parent array of catch docs
