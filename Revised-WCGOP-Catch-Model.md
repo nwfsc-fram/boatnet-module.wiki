@@ -65,7 +65,7 @@ The following are the available weight methods and corresponding catch weight ca
 ### Catch Examples Using Different Weight Methods
 
 #### Actual Weight - Whole Haul
-This weight method is used primarily with the ZMIS Catch Category in the legacy system and is a sum of all species weight.  Observers use this method when they are able to weight the entire grouping.
+This weight method is used primarily with the ZMIS Catch Category in the legacy system and is a sum of all species weight.  Observers use this method when they are able to weigh the entire grouping.  However, some sorted samples may be weighed, but count of fish is not taken (see last wcgop-catch-new):
 
 ```js
 {
@@ -126,15 +126,21 @@ This weight method is used primarily with the ZMIS Catch Category in the legacy 
                         "taxonomy": "Bathyraja kincaidii",
                         "commonNames": ["Sandpaper Skate"]
                     },
-                    "weight": {
-                        "value": 33.6,
-                        "units": "lbs"
-                    },
-                    "count": 17,
-                    "avgWeight": { //derived value, should we store this?
-                        "value": 1.98,
-                        "units": "lbs"
-                    },
+                    "weight": 33.6,  // sum of basket wts
+                    "count": 15, // derived here using fish avg weight, = 33.6 / 2.22
+                    "avgWeight": 2.22, // comes from first basket, = 25.6 / 12
+                    "baskets": [
+                        {
+                            "type": "sorted-basket",
+                            "weight": 25.6, // made up number,
+                            "count": 12 // made up number
+                        },
+                        {
+                            "type": "sorted-basket",
+                            "weight": 8.2
+                            // basket count was not collected
+                        }
+                    ],
                     "discardReason": "Market"
                 }
             ]
@@ -149,6 +155,10 @@ Open Questions:
 * Do these records ever have "baskets" / CAB / species_comp_baskets?
 * Should add another level that groups by catch num?  Grouping by WM & disposition effectively eliminates the need for catchNum...
 
+Other Notes
+* CAB is never used with this WM in Oracle
+* Almost always used with ZMIS
+* These may have baskets, which will add up to the sub-level catch weight
 
 #### Actual Weight - Subsample
 #### Basket Weight Determination
