@@ -168,7 +168,80 @@ Other Notes
 ***
 
 #### Actual Weight - Subsample
+This weight method is identical to Actual Weight - Whole Haul, except the observer does not sort the entire catch.  Instead, part of the catch is sorted, counted, and weighed, while the unsorted catch is weighed in bulk.  The below example demonstrates how a combination of Catch Grouping and Taxonomy can be used in a parent-child scenario.  The example also labels the "sorted" samples as single baskets, whether or not they are actually are "basketed" samples:
 
+```js
+{
+    // cs trip 38540, haul 4, catch 2 (THDS)
+    "catches": [
+        {
+            "type": "disp-wm-group",
+            "disposition": "Discarded",
+            "weightMethod": "Actual Weight - Subsample",
+            "catchWeight": 81.45, // SUM(UNSORTED BASKET WEIGHT) + SUM(SORTED BASKET WEIGHT)
+            "catchItems": [
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 2,
+                    "catchContent": {
+                        'type': 'catch-grouping',
+                        'code': 'THDS',
+                        'name': 'Thornyhead Unspecified',
+                    },
+                    'baskets':[  // equiavlent to Catch Additional Baskets
+                        {
+                            "type": "unsorted-basket",
+                            "weight": 23.55
+                        },
+                        {
+                            "type": "unsorted-basket",
+                            "weight": 30.25
+                        },
+                        {
+                            "type": "unsorted-basket",
+                            "weight": 11.95
+                        }
+                    ],
+                    'children': [
+                        {
+                            "type": "wcgop-catch-new",
+                            "catchContent": {
+                                "type": "taxonomy-alias",
+                                "taxonomy": "Sebastolobus alascanus",
+                                "commonNames": ["Shortspine Thornyhead"],
+                            },
+                            "baskets": [
+                                {
+                                    "type": "sorted-basket",
+                                    "weight": 7,
+                                    "count": 24
+                                }
+                            ],
+                            "discardReason": "Market"
+                            
+                        },
+                        {
+                            "type": "wcgop-catch-new",
+                            "catchContent": {
+                                "type": "taxonomyAlias",
+                                "taxonomy": "Sebastolobus altivelis",
+                                "commonNames": ["Longspine Thornyhead"]
+                            },
+                            "baskets": [
+                                {
+                                    "type": "sorted-basket",
+                                    "weight": 8.7,
+                                    "count": 49
+                                }
+                            ],
+                        }
+                    ]        
+                }
+            ]
+        }
+    ]
+}
+```
 
 ***
 
