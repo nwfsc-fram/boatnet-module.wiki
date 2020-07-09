@@ -350,6 +350,74 @@ The BWD weight method uses "unsorted CATCH ADDITIONAL BASKETS" to calculate the 
 ***
 
 #### Obs. Total Catch - Retained
+OTC - Retained is used when the observer is unable to sample effectively.  The observer takes a visual estimate of the entire haul, estimates the weight of retained fish using another sample method, and subtracts the retained from the whole haul visual estimate.  We'll need to figure out how to store this value, because it depends on other retained catch values outside of the immediate catch document.  There may be sorted species composition samples associated with this catch, but these weights are not used to arrive at total catch weight for the sample.
+```js
+{   //cs trip 28604, haul 2, catch 1 (ZMIS)
+    "catches": [
+        {
+            "type": "disp-wm-group",
+            "disposition": "Discarded",
+            "weightMethod": "OTC - Retained",
+            "catchWeight": 4678.03,  // hoping this can be a direct entry by the observer
+            "catchItems": [
+                { // there may be samples, but they do not contribute to catch weight
+                    "type": "wcgop-catch-new",
+                    "catchNum": 1,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Atheresthes stomias",
+                        "commonNames": ["Arrowtooth Flounder"]
+                    },
+                    "baskets": [
+                        {
+                            "type": "sorted-basket",
+                            "weight": 27.15,
+                            "count": 12
+                        }
+                    ]
+                },
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 1,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Raja rhina",
+                        "commonNames": ["Longnose Skate"]
+                    },
+                    "baskets": [
+                        {
+                            "type": "sorted-basket",
+                            "weight": 1.35,
+                            "count": 1
+                        }
+                    ]
+                },
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 1,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Merluccius productus",
+                        "commonNames": ["Pacific Hake"]
+                    },
+                    "baskets": [
+                        {
+                            "type": "sorted-basket",
+                            "weight": 1.3,
+                            "count": 1
+                        }
+                    ]
+                },
+            ]
+        }
+    ]
+}
+```
+
+Open Questions:
+* can there be any other discard catch samples in a haul if this WM is present? need to investigate.
+* If ZMIS is used, is the total catch weight applied to the species in SPECIES_COMP, or is a purely generic catch weight?  It's common to not have any species specified
+* We have OTC - Retained Catch records where disposition = Retained, doesn't seem to make sense...
 
 ***
 
