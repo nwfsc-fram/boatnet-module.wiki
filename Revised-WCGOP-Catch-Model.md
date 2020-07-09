@@ -188,17 +188,17 @@ This weight method is identical to Actual Weight - Whole Haul, except the observ
                         'code': 'THDS',
                         'name': 'Thornyhead Unspecified',
                     },
-                    'baskets':[  // equiavlent to Catch Additional Baskets
+                    'baskets':[  // equivalent to Catch Additional Baskets
                         {
-                            "type": "unsorted-basket",
+                            "type": "unsorted-basket-full",
                             "weight": 23.55
                         },
                         {
-                            "type": "unsorted-basket",
+                            "type": "unsorted-basket-full",
                             "weight": 30.25
                         },
                         {
-                            "type": "unsorted-basket",
+                            "type": "unsorted-basket-full",
                             "weight": 11.95
                         }
                     ],
