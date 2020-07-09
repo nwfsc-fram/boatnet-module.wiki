@@ -658,7 +658,77 @@ More commonly, observers may also take species compositions and record more gran
 ***
 
 #### PHLB - Length/Weight
+Pacific Halibut lengths are used to determine the weight of the fish using a standardized length-to-weight ratio.  Individual fish lengths are stored in the specimens array under wcgop-catch-new:
 
+```js
+{   // open access trip 41814, haul 13
+    "catches": [
+        {
+            "type": "disp-wm-group",
+            "disposition": "Discarded",
+            //"groupWeight": 115.3 + 23.59 = 138.89
+            "weightMethod": "PHLB - Length/Weight",
+            "catches": [
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 1,
+                    //"calculatedWeight": 115.3  // uses PHLB length to weight ratio conversion
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Hippoglossus stenolepis",
+                        "commonNames": ["Pacific Halibut"]
+                    },
+                    "discardReason": "Regulation",
+                    "specimens": [
+                        {
+                            "type": "wcgop-specimen",
+                            "biosampleMethod": "Random",
+                            "viability": "P",
+                            "length": 92
+                        },
+                        {
+                            "type": "wcgop-specimen",
+                            "biosampleMethod": "Random",
+                            "viability": "P",
+                            "length": 101
+                        },
+                        {
+                            "type": "wcgop-specimen",
+                            "biosampleMethod": "Random",
+                            "viability": "E",
+                            "length": 104
+                        },
+                        {
+                            "type": "wcgop-specimen",
+                            "biosampleMethod": "Random",
+                            "viability": "E",
+                            "length": 106
+                        }
+                    ]
+                },
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 16,
+                    //"calculatedWeight": 23.59  // uses PHLB length to weight ratio conversion
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Hippoglossus stenolepis",
+                        "commonNames": ["Pacific Halibut"]
+                    },
+                    "discardReason": "Regulation",
+                    "specimens": [
+                        {
+                            "type": "wcgop-specimen",
+                            "biosampleMethod": "PHLB Visual Length Estimate",
+                            "length": 95
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+```
 ***
 
 #### Tally Sample
