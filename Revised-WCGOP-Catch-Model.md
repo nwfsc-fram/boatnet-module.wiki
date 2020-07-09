@@ -474,7 +474,7 @@ Other weight method covers all other circumstances where the observer was unable
                         "taxonomy": "Atheresthes stomias",
                         "commonNames": ["Arrowtooth Flounder"]
                     },
-                    "recordedCatchWeight": 166,
+                    "recordedWeight": 166,
                     "discardReason": "Market"
                 },
             ]
@@ -523,6 +523,133 @@ Vessel estimates contain data taken straight from the vessel skipper or from the
 ***
 
 #### Extrapolation (Trawl)
+Extrapolation is used on sorted samples, where the observer weighs a random subset of individual fish, determines the average weight per fish, and then applies that average to the total count of fish to arrive at a catch weight value.  Need to confirm, but it appears observers may do the calculation on their own, in which case only a weight and count are entered into the database:
+```js
+{   // cs trip 37953, haul 2
+    "catches": [
+        {
+            "type": "disp-wm-group",
+            "disposition": "Discarded",
+            "weightMethod": "Extrapolation",
+            "catchItems": [
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 6,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Squalus suckleyi",
+                        "commonNames": ["Pacific Spiny Dogfish"]
+                    },
+                    "recordedWeight": 9.6,
+                    "recordedCount": 6,
+                    "discardReason": "Market"
+                },
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 7,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Sebastes elongatus",
+                        "commonNames": ["Greenstriped Rockfish"]
+                    },
+                    "recordedWeight": 28.33,
+                    "recordedCount": 32,
+                    "discardReason": "Market"
+                }
+            ]
+        }
+    ]
+}
+```
+
+More commonly, observers may also take species compositions and record more granular data using sorted baskets.  Data from these baskets can then be used to extrapolate out to arrive at catch weight:
+```js
+{   // cs trip 41366, haul 10
+    "catches": [
+        {
+            "type": "disp-wm-group",
+            "disposition": "Discarded",
+            "weightMethod": "Extrapolation",
+            // "groupWeight": 2182.6 + 684.9 = 2867.5
+            "catchItems": [
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 3,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Anoplopoma fimbria",
+                        "commonNames": ["Sablefish", "Sablefish (Blackcod)"]
+                    },
+                    //"calculatedWeight": 2182.6,  // // = RECORDED FISH COUNT * AVG(WEIGHT PER FISH)
+                    "recordedCount": 910,
+                    "baskets": [
+                        {
+                            "type": "sorted-basket", 
+                            "weight": 51.5,
+                            "count": 20
+                        },
+                        {
+                            "type": "sorted-basket", 
+                            "weight": 59.1,
+                            "count": 30
+                        },
+                        {
+                            "type": "sorted-basket",
+                            "weight": 50.9,
+                            "count": 21
+                        },
+                        {
+                            "type": "sorted-basket",  
+                            "weight": 51.7, 
+                            "count": 20 
+                        },
+                        {
+                            "type": "sorted-basket",  
+                            "weight": 38.5,
+                            "count": 14
+                        },
+                        {
+                            "type": "sorted-basket",  
+                            "weight": 60.1, 
+                            "count": 25 
+                        },
+                    ],
+                    "discardReason": "Market"
+                },
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 12,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Merluccius productus",
+                        "commonNames": ["Pacific Hake"]
+                    },
+                    // calculatedWeight: 684.9  // = RECORDED FISH COUNT * AVG(WEIGHT PER FISH)
+                    "recordedCount": 576,
+                    "baskets": [
+                        {
+                            "type": "sorted-basket",  // made these baskets up as an example
+                            "weight": 23.1, // made up number,
+                            "count": 17 // made up number
+                        },
+                        {
+                            "type": "sorted-basket",  // made these baskets up as an example
+                            "weight": 44.4, // made up number,
+                            "count": 39 // made up number
+                        },
+                        {
+                            "type": "sorted-basket",  // made these baskets up as an example
+                            "weight": 8.6, // made up number,
+                            "count": 8 // made up number
+                        }
+                    ],
+                    "discardReason": "Market"
+                }
+            ]
+        }
+    ]
+}
+```
 
 ***
 
