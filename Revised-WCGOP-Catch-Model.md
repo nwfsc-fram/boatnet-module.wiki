@@ -49,7 +49,7 @@ The following are the available weight methods and corresponding catch weight ca
 | Weight Method | WM ID | Catch Weight Equation | Gear | Description |
 | ------------- | ------| -------- | ----------- | ------------ |
 | Actual Weight - Whole Haul | 20 | = SUM(CATCH ITEM WEIGHTS) + SUM(BASKET WEIGHTS) | TRAWL | Sum of all weights taken |
-| Actual Weight - Subsample | 21 | TBD | TRAWL | |
+| Actual Weight - Subsample | 21 | = SUM(CATCH ITEM WEIGHTS) + SUM(BASKET WEIGHTS) | TRAWL | |
 | Basket Weight Determination | 3 | = AVG(WEIGHT FULL BASKETS) * COUNT(FULL BASKETS) + PARTIAL BASKET WEIGHT | TRAWL | Find average basket weight, apply to unweighed baskets, then total |
 | Obs. Total Catch - Retained | 5 | = OTC - SUM(RETAINED WEIGHT) | TRAWL | Take estimated total for catch and subtract retained |
 | Other | 6 | Direct Entry (No Calculation) | TRAWL & FIXED | |
@@ -178,11 +178,12 @@ This weight method is identical to Actual Weight - Whole Haul, except the observ
             "type": "disp-wm-group",
             "disposition": "Discarded",
             "weightMethod": "Actual Weight - Subsample",
-            "catchWeight": 81.45, // SUM(UNSORTED BASKET WEIGHT) + SUM(SORTED BASKET WEIGHT)
+            "groupingWeight": 81.45, // SUM(UNSORTED BASKET WEIGHT) + SUM(SORTED BASKET WEIGHT), for total groupings
             "catchItems": [
                 {
                     "type": "wcgop-catch-new",
                     "catchNum": 2,
+                    "catchWeight": 81.45,  // SUM(UNSORTED BASKET WEIGHT) + SUM(SORTED BASKET WEIGHT), only for specific catch
                     "catchContent": {
                         'type': 'catch-grouping',
                         'code': 'THDS',
