@@ -422,7 +422,66 @@ Open Questions:
 ***
 
 #### Other
-
+Other weight method covers all other circumstances where the observer was unable to follow a set weight method, for whatever reason.  Usually this entry is accompanied by a note describing the observers actions.  The example below lists several catches with "Other" WM in the same haul.  The catch weight is a directly entered value, and is not calculated, hence the need for a "recordedWeight" attribute to denote this value is not dependent on any other parameters:
+```js
+{   // CS trip 35247, haul 2
+    "catches": [
+        {
+            "type": "disp-wm-group",
+            "disposition": "Discarded",
+            "weightMethod": "Other",
+            "notes": "I was not able to turn the scale on. To estimate the weights of the discard, I sorted a sub-set of the discard and visually estimated the weight of it. Then, I visually estimated the weight of one basket of unsorted discard and counted baskets of unsorted discard. Finally, I applied the proportions obtained  from the sorted discard to the total estimated discard weight to get an estimate of the weight of each discard category. This comment also applies to all other WM 6 in this trip.",
+            "groupWeight": 3405, // sum of catches below, probably don't store this
+            "catchItems": [
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 6,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Merluccius productus",
+                        "commonNames": ["Pacific Hake"]
+                    },
+                    "recordedWeight": 2990,
+                    "discardReason": "Market"
+                },
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 7,
+                    "catchContent": {
+                        "type": "catch-grouping", // not sure, could be an order-level taxonomy?
+                        "code": "SQID",
+                        "name": "Squid Unid"
+                    },
+                    "recordedWeight": 83,
+                    "discardReason": "Market"
+                },
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 8,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Longnose Skate",
+                        "commonNames": ["Raja rhina"]
+                    },
+                    "recordedWeight": 166,
+                    "discardReason": "Market"
+                },
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 9,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Atheresthes stomias",
+                        "commonNames": ["Arrowtooth Flounder"]
+                    },
+                    "recordedCatchWeight": 166,
+                    "discardReason": "Market"
+                },
+            ]
+        }
+    ]
+}
+```
 ***
 
 #### Vessel Estimate
