@@ -485,7 +485,41 @@ Other weight method covers all other circumstances where the observer was unable
 ***
 
 #### Vessel Estimate
-
+Vessel estimates contain data taken straight from the vessel skipper or from the vessel logbook.  Appears to be used predominantly for retained catch, and is not allowed for use with IFQ rockfish species:
+```js
+{   // cs trip 42036, haul 2
+    "catches": [
+        {
+            "type": "disp-wm-group",
+            "disposition": "Retained",
+            "weightMethod": "Vessel Estimate",
+            // "groupingWeight": 150,
+            "catchItems": [
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 2,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Microstomus pacificus",
+                        "commonNames": ["Dover Sole"]
+                    },
+                    "recordedWeight": 50,
+                },
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 3,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Eopsetta jordani",
+                        "commonNames": ["Petrale Sole"]
+                    },
+                    "recordedWeight": 100,
+                },
+            ]
+        }
+    ]
+}
+```
 ***
 
 #### Extrapolation (Trawl)
