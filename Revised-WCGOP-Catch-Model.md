@@ -41,6 +41,11 @@ An abbreviated structure is as follows:
 }
 ```
 
+Current Decisions that need to be made:
+* Should we store calculated values dependent on other values that may change?  How do we update these values if the parameters are updated?
+* Should specimens --> dissections data be stored within the catch tree, or separately?
+* How do we report on total catch values? Data warehouse in Mongo?
+
 ***
 
 ### Weight Methods Summary Table
