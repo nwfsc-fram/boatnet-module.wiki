@@ -654,6 +654,7 @@ More commonly, observers may also take species compositions and record more gran
 ***
 
 #### Extrapolation (Fixed Gear)
+Didn't find any examples where fixed gear used this weight method after 2005
 
 ***
 
@@ -729,6 +730,10 @@ Pacific Halibut lengths are used to determine the weight of the fish using a sta
     ]
 }
 ```
+
+#### Open Questions
+* Should we group specimens by bio sample method similar to catch weight method - disposition?
+
 ***
 
 #### Tally Sample
