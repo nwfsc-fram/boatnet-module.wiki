@@ -741,7 +741,44 @@ Pacific Halibut lengths are used to determine the weight of the fish using a sta
 ***
 
 #### Visual Experience
-
+The Visual Experience method is a directly recorded estimate by the observer.  This method is used when the haul or individual animal is too large to sample, the haul is dumped overboard, for a retained IFQ rockfish species, or some other reason the observer cannot do a more specific sample.  Used for both Fixed Gear and Trawl.  Species compositions may exist, but are not used to calculate total catch weight.
+```js
+{   // LE FG Trip 42006, haul 1
+    "type": "disp-wm-group",
+    "disposition": "Discarded",
+    "weightMethod": "Visual Experience",
+    "catchItems": [
+        {
+            "type": "wcgop-catch-new",
+            "catchNum": 5,
+            "catchContent": {
+                "type": "taxonomy-alias",
+                "taxonomy": "Anoplopoma fimbria",
+                "commonNames": ["Sablefish", "Sablefish (Blackcod)"]
+            },
+            "recordedWeight": 2,
+            "recordedCount": 1,
+            "hooksSampled": 2234,  //the same for all catches, should this be stored a level up?
+            "discardReason": "Drop-off"
+        },
+        {
+            "type": "wcgop-catch-new",
+            "catchNum": 6,
+            "catchContent": {
+                "type": "taxonomy-alias",
+                "taxonomy": "Sebastolobus alascanus",
+                "commonNames": ["Shortspine Thornyhead"]
+            },
+            "recordedWeight": 2,
+            "recordedCount": 1,
+            "hooksSampled": 2234,  //the same for all catches, should this be stored a level up?
+            "discardReason": "Predation"
+        }
+    ]
+}
+```
+#### Open Questions
+* Where should hooksSampled be stored for fixed gear?
 ***
 
 #### Visual Spatial
