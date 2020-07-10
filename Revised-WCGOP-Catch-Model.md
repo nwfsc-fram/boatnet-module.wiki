@@ -742,43 +742,95 @@ Pacific Halibut lengths are used to determine the weight of the fish using a sta
 
 #### Visual Experience
 The Visual Experience method is a directly recorded estimate by the observer.  This method is used when the haul or individual animal is too large to sample, the haul is dumped overboard, for a retained IFQ rockfish species, or some other reason the observer cannot do a more specific sample.  Used for both Fixed Gear and Trawl.  Species compositions may exist, but are not used to calculate total catch weight.
+
+Fixed Gear:
 ```js
 {   // LE FG Trip 42006, haul 1
-    "type": "disp-wm-group",
-    "disposition": "Discarded",
-    "weightMethod": "Visual Experience",
-    "catchItems": [
+    "catches": [
         {
-            "type": "wcgop-catch-new",
-            "catchNum": 5,
-            "catchContent": {
-                "type": "taxonomy-alias",
-                "taxonomy": "Anoplopoma fimbria",
-                "commonNames": ["Sablefish", "Sablefish (Blackcod)"]
-            },
-            "recordedWeight": 2,
-            "recordedCount": 1,
-            "hooksSampled": 2234,  //the same for all catches, should this be stored a level up?
-            "discardReason": "Drop-off"
-        },
-        {
-            "type": "wcgop-catch-new",
-            "catchNum": 6,
-            "catchContent": {
-                "type": "taxonomy-alias",
-                "taxonomy": "Sebastolobus alascanus",
-                "commonNames": ["Shortspine Thornyhead"]
-            },
-            "recordedWeight": 2,
-            "recordedCount": 1,
-            "hooksSampled": 2234,  //the same for all catches, should this be stored a level up?
-            "discardReason": "Predation"
+            "type": "disp-wm-group",
+            "disposition": "Discarded",
+            "weightMethod": "Visual Experience",
+            "catchItems": [
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 5,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Anoplopoma fimbria",
+                        "commonNames": ["Sablefish", "Sablefish (Blackcod)"]
+                    },
+                    "recordedWeight": 2,
+                    "recordedCount": 1,
+                    "hooksSampled": 2234,  //the same for all catches, should this be stored a level up?
+                    "discardReason": "Drop-off"
+                },
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 5,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Sebastolobus alascanus",
+                        "commonNames": ["Shortspine Thornyhead"]
+                    },
+                    "recordedWeight": 2,
+                    "recordedCount": 1,
+                    "hooksSampled": 2234,  //the same for all catches, should this be stored a level up?
+                    "discardReason": "Predation"
+                }
+            ]
         }
     ]
 }
 ```
 #### Open Questions
 * Where should hooksSampled be stored for fixed gear?
+
+CS Trawl Rockfish:
+```js
+{   // CS Trawl Trip 42036, haul 1
+    "catches": [
+        {
+            "type": "disp-wm-group",
+            "disposition": "Retained",
+            "weightMethod": "Visual Experience",
+            //groupWeight: 1000  // derived value
+            "catchItems": [
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 9,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Sebastes goodei",
+                        "commonNames": ["Chilipepper Rockfish"]
+                    },
+                    "recordedWeight": 700,
+                },
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 10,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Sebastes elongatus",
+                        "commonNames": ["Greenstriped Rockfish"]
+                    },
+                    "recordedWeight": 200,
+                },
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 11,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Sebastes pinniger",
+                        "commonNames": ["Canary Rockfish"]
+                    },
+                    "recordedWeight": 100,
+                }
+            ]
+        }
+    ]
+}
+```
 ***
 
 #### Visual Spatial
