@@ -1,7 +1,7 @@
 ### Summary
 The WCGOP catch typescript interface serves as template used to store data related to sampling done within each haul of a WCGOP-observed trip.  Under the revised catch model, catch data is stored in an array under the [WcgopOperation](https://github.com/nwfsc-fram/boatnet-module/blob/bn-models/bn-models/src/models/wcgop/wcgop-operation.ts) interface.  Each catch document in the operations array should have a top-level document that conforms to the [dispWMGroup](https://github.com/nwfsc-fram/boatnet-module/blob/bn-models/bn-models/src/models/wcgop/dispWMGroup.ts) interface, which groups catch data based on the weight method and disposition recorded.  Each top-level catch document in this array will also contain an array of sub-catch items using the [WcgopCatchNew](https://github.com/nwfsc-fram/boatnet-module/blob/bn-models/bn-models/src/models/wcgop/wcgop-catch-new.ts) interface, where data related to sampling will be stored.  WcgopCatchNew extends the [BaseCatch](https://github.com/nwfsc-fram/boatnet-module/blob/bn-models/bn-models/src/models/_base/base-catch.ts) interface, making base attributes from that interface available as well.  The option to make these sub-catch items recursive is still available.  Whether recursion is needed for WCGOP catch data is TBD.
 
-General structure is:
+An abbreviated structure is as follows:
 
 ```js
 {
@@ -11,25 +11,28 @@ General structure is:
     "catches": [ // parent array of catch docs
         {
             "type": "disp-wm-group",  // disposition & weight method grouping
-            "disposition": "Retained
-            "weightMethod": "Visual Experience"
+            "disposition": CatchDisposition,
+            "weightMethod": WeightMethod,
+            "sampleRatio": number, // will be a decimal representing visual spatial sample ratio
+            "expansionData": WcgopExpansion,  // not sure what this will hold
+            "calculatedWeight": Measurement,
+            "measuredWeight": Measurement,
+            "calculatedCount": number,
+            "measuredCount": number
             //...
             "catchItems": [  // sub-level array of catch docs
                 {
                     "type": "wcgop-catch-new",
-                    "catchContent": {
-                        "type": "taxonomy-alias",
-                        "taxonomy": "Anoplopoma fimbria",
-                        "commonNames": ["Sablefish", "Sablefish (Blackcod)"]
-                    },
+                    "catchContent": CatchContent
                     "catchNum": 1,
-                    "weight": {
-                        "measurementType": "weight",
-                        "value": 100,
-                        "units": "lbs"
-                    },
-                    "count": 10,
-                    "children": [] // needed?
+                    "discardReason": WcgopDiscardReason,
+                    "measuredWeight": Measurement,  // direct entry from observer, not dependent on other params
+                    "calculatedWeight": Measurement,  // derived using WM equation from other values, may not store...
+                    "measuredCount": number,  // direct fish count from observer
+                    "calculatedCount": number,  // derived from other counts, may not store...
+                    "baskets": Basket[],  // may be sorted (species specific) or unsorted (Catch Additional Baskets)
+                    "specimens": Specimen[],  // only PHLB specimens contribute to catch weights
+                    "children": WcgopCatchNew[] // when a catch grouping is used, and has species-specific samples as children
                 },
                 //...
             ]
@@ -81,10 +84,7 @@ This weight method is used primarily with the ZMIS Catch Category in the legacy 
             "type": "disp-wm-group",
             "disposition": "Discarded",
             "weightMethod": "Actual Weight - Whole Haul",
-            "catchWeight": {
-                "value": 176.1,  // sum of all catch item weights in array below, store?
-                "units": "lbs"
-            },
+            //"calculatedWeight": 176.1,  // sum of weights below
             "catchItems": [
                 {
                     "type": "wcgop-catch-new",
@@ -94,15 +94,9 @@ This weight method is used primarily with the ZMIS Catch Category in the legacy 
                         "taxonomy": "Squalus suckleyi",
                         "commonNames": ["Pacific Spiny Dogfish"]
                     },
-                    "weight": {
-                        "value": 139.45,
-                        "units": "lbs"
-                    },
-                    "count": 15,
-                    "avgWeight": { //derived value, should we store this?
-                        "value": 9.3,
-                        "units": "lbs"
-                    },
+                    "measuredWeight": 139.45,
+                    "measuredCount": 15,
+                    //"avgWeight": 9.3 //derived value, should we store this?
                     "discardReason": "Market"
                 },
                 {
@@ -113,15 +107,9 @@ This weight method is used primarily with the ZMIS Catch Category in the legacy 
                         "taxonomy": "Merluccius productus",
                         "commonNames": ["Pacific Hake"]
                     },
-                    "weight": {
-                        "value": 3.05,
-                        "units": "lbs"
-                    },
-                    "count": 1,
-                    "avgWeight": { //derived value, should we store this?
-                        "value": 3.05,
-                        "units": "lbs"
-                    },
+                    "measuredWeight": 3.05,
+                    "measuredCount": 1,
+                    "avgWeight": 3.05 //derived value, should we store this?
                     "discardReason": "Market"
                 },
                 {
@@ -132,18 +120,18 @@ This weight method is used primarily with the ZMIS Catch Category in the legacy 
                         "taxonomy": "Bathyraja kincaidii",
                         "commonNames": ["Sandpaper Skate"]
                     },
-                    "weight": 33.6,  // sum of basket wts
-                    "count": 15, // derived here using fish avg weight, = 33.6 / 2.22
-                    "avgWeight": 2.22, // comes from first basket, = 25.6 / 12
+                    // "calculatedWeight": 33.6,  // sum of basket wts
+                    // "calculatedCount": 15, // derived here using fish avg weight, = 33.6 / 2.22
+                    // "avgWeight": 2.22, // comes from first basket, = 25.6 / 12
                     "baskets": [
                         {
                             "type": "sorted-basket",  // made these baskets up as an example
-                            "weight": 25.6, // made up number,
-                            "count": 12 // made up number
+                            "measuredWeight": 25.6, // made up number,
+                            "measuredCount": 12 // made up number
                         },
                         {
                             "type": "sorted-basket",
-                            "weight": 8.2
+                            "measuredWeight": 8.2
                             // basket count was not collected
                         }
                     ],
@@ -178,12 +166,12 @@ This weight method is identical to Actual Weight - Whole Haul, except the observ
             "type": "disp-wm-group",
             "disposition": "Discarded",
             "weightMethod": "Actual Weight - Subsample",
-            "groupingWeight": 81.45, // SUM(UNSORTED BASKET WEIGHT) + SUM(SORTED BASKET WEIGHT), for total groupings
+            // "calculatedWeight": 81.45, // SUM(CIHLD CATCH WEIGHTS), for total groupings
             "catchItems": [
                 {
                     "type": "wcgop-catch-new",
                     "catchNum": 2,
-                    "catchWeight": 81.45,  // SUM(UNSORTED BASKET WEIGHT) + SUM(SORTED BASKET WEIGHT), only for specific catch
+                    //"calculatedWeight": 81.45,  // SUM(UNSORTED BASKET WEIGHT) + SUM(SORTED BASKET WEIGHT), only for specific catch
                     "catchContent": {
                         'type': 'catch-grouping',
                         'code': 'THDS',
@@ -192,15 +180,15 @@ This weight method is identical to Actual Weight - Whole Haul, except the observ
                     'baskets':[  // equivalent to Catch Additional Baskets
                         {
                             "type": "unsorted-basket-full",
-                            "weight": 23.55
+                            "measuredWeight": 23.55
                         },
                         {
                             "type": "unsorted-basket-full",
-                            "weight": 30.25
+                            "measuredWeight": 30.25
                         },
                         {
                             "type": "unsorted-basket-full",
-                            "weight": 11.95
+                            "measuredWeight": 11.95
                         }
                     ],
                     'children': [
@@ -211,13 +199,8 @@ This weight method is identical to Actual Weight - Whole Haul, except the observ
                                 "taxonomy": "Sebastolobus alascanus",
                                 "commonNames": ["Shortspine Thornyhead"],
                             },
-                            "baskets": [
-                                {
-                                    "type": "sorted-basket",
-                                    "weight": 7,
-                                    "count": 24
-                                }
-                            ],
+                            "measuredWeight": 7,
+                            "measuredCount": 24
                             "discardReason": "Market"
                             
                         },
@@ -228,13 +211,8 @@ This weight method is identical to Actual Weight - Whole Haul, except the observ
                                 "taxonomy": "Sebastolobus altivelis",
                                 "commonNames": ["Longspine Thornyhead"]
                             },
-                            "baskets": [
-                                {
-                                    "type": "sorted-basket",
-                                    "weight": 8.7,
-                                    "count": 49
-                                }
-                            ],
+                            "measuredWeight": 8.7,
+                            "measuredCount": 49
                         }
                     ]        
                 }
@@ -256,10 +234,7 @@ The BWD weight method uses "unsorted CATCH ADDITIONAL BASKETS" to calculate the 
             "type": "disp-wm-group",
             "disposition": "Discarded",
             "weightMethod": "Basket Weight Determination",
-            "catchWeight": {
-                "value": 1262.72,  // sum of all catch item weights in array below, only one in this example
-                "units": "lbs"
-            },
+            "calculatedWeight": 1262.72, // sum of all catch item weights in array below, only one in this example
             "catchItems": [
                 {
                     "type": "wcgop-catch-new",
@@ -269,30 +244,30 @@ The BWD weight method uses "unsorted CATCH ADDITIONAL BASKETS" to calculate the 
                         "taxonomy": "Anoplopoma fimbria",
                         "commonNames": ["Sablefish", "Sablefish (Blackcod)"]
                     },
-                    "fullBasketCount": 17,  //derived value
-                    "avgFullBasketWeight": 70.93, //derived value
-                    "partialBasketWeight": 56.85, //derived value
-                    "weight": 1262.72,  // = 17 * 70.93333333 + 56.85, derived value
+                    //"calculatedWeight": 1262.72  // = 17 (full basket count) * 70.93333333 (avg full basket wt) + 56.85 (partial basket wt)
+                    //"fullBasketCount": 17,  //derived value
+                    //"avgFullBasketWeight": 70.93, //derived value
+                    //"partialBasketWeight": 56.85, //derived value
                     "baskets": [  // !!!NOTE: Catch Additional Basket Data appears to be only available for OPTECS-entered data!
                         {
                             "type": "unsorted-basket-full",
-                            "weight": 82.9,
-                            "count": 32
+                            "measuredWeight": 82.9,
+                            "measuredCount": 32
                         },
                         {
                             "basketType": "unsorted-basket-full",
-                            "weight": 58.85,
-                            "count": 18
+                            "measuredWeight": 58.85,
+                            "measuredCount": 18
                         },
                         {
                             "basketType": "unsorted-basket-full",
-                            "weight": 71.05,
-                            "count": 28
+                            "measuredWeight": 71.05,
+                            "measuredCount": 28
                         },
                         {
                             "basketType": "unsorted-basket-partial",
-                            "weight": 56.85,
-                            "count": 24
+                            "measuredWeight": 56.85,
+                            "measuredCount": 24
                         },
                         {
                             "basketType": "unsorted-basket-full",
@@ -358,7 +333,7 @@ OTC - Retained is used when the observer is unable to sample effectively.  The o
             "type": "disp-wm-group",
             "disposition": "Discarded",
             "weightMethod": "OTC - Retained",
-            "catchWeight": 4678.03,  // hoping this can be a direct entry by the observer
+            "measuredWeight": 4678.03,  // hoping this can be a direct entry by the observer
             "catchItems": [
                 { // there may be samples, but they do not contribute to catch weight
                     "type": "wcgop-catch-new",
@@ -371,8 +346,8 @@ OTC - Retained is used when the observer is unable to sample effectively.  The o
                     "baskets": [
                         {
                             "type": "sorted-basket",
-                            "weight": 27.15,
-                            "count": 12
+                            "measuredWeight": 27.15,
+                            "measuredCount": 12
                         }
                     ]
                 },
@@ -387,8 +362,8 @@ OTC - Retained is used when the observer is unable to sample effectively.  The o
                     "baskets": [
                         {
                             "type": "sorted-basket",
-                            "weight": 1.35,
-                            "count": 1
+                            "measuredWeight": 1.35,
+                            "measuredCount": 1
                         }
                     ]
                 },
@@ -403,8 +378,8 @@ OTC - Retained is used when the observer is unable to sample effectively.  The o
                     "baskets": [
                         {
                             "type": "sorted-basket",
-                            "weight": 1.3,
-                            "count": 1
+                            "measuredWeight": 1.3,
+                            "measuredCount": 1
                         }
                     ]
                 },
@@ -431,7 +406,7 @@ Other weight method covers all other circumstances where the observer was unable
             "disposition": "Discarded",
             "weightMethod": "Other",
             "notes": "I was not able to turn the scale on. To estimate the weights of the discard, I sorted a sub-set of the discard and visually estimated the weight of it. Then, I visually estimated the weight of one basket of unsorted discard and counted baskets of unsorted discard. Finally, I applied the proportions obtained  from the sorted discard to the total estimated discard weight to get an estimate of the weight of each discard category. This comment also applies to all other WM 6 in this trip.",
-            "groupWeight": 3405, // sum of catches below, probably don't store this
+            "calculatedWeight": 3405, // sum of catches below, probably don't store this
             "catchItems": [
                 {
                     "type": "wcgop-catch-new",
@@ -441,7 +416,7 @@ Other weight method covers all other circumstances where the observer was unable
                         "taxonomy": "Merluccius productus",
                         "commonNames": ["Pacific Hake"]
                     },
-                    "recordedWeight": 2990,
+                    "measuredWeight": 2990,
                     "discardReason": "Market"
                 },
                 {
@@ -452,7 +427,7 @@ Other weight method covers all other circumstances where the observer was unable
                         "code": "SQID",
                         "name": "Squid Unid"
                     },
-                    "recordedWeight": 83,
+                    "measuredWeight": 83,
                     "discardReason": "Market"
                 },
                 {
@@ -463,7 +438,7 @@ Other weight method covers all other circumstances where the observer was unable
                         "taxonomy": "Longnose Skate",
                         "commonNames": ["Raja rhina"]
                     },
-                    "recordedWeight": 166,
+                    "measuredWeight": 166,
                     "discardReason": "Market"
                 },
                 {
@@ -474,7 +449,7 @@ Other weight method covers all other circumstances where the observer was unable
                         "taxonomy": "Atheresthes stomias",
                         "commonNames": ["Arrowtooth Flounder"]
                     },
-                    "recordedWeight": 166,
+                    "measuredWeight": 166,
                     "discardReason": "Market"
                 },
             ]
@@ -493,7 +468,7 @@ Vessel estimates contain data taken straight from the vessel skipper or from the
             "type": "disp-wm-group",
             "disposition": "Retained",
             "weightMethod": "Vessel Estimate",
-            // "groupingWeight": 150,
+            // "calculatedWeight": 150,
             "catchItems": [
                 {
                     "type": "wcgop-catch-new",
@@ -503,7 +478,7 @@ Vessel estimates contain data taken straight from the vessel skipper or from the
                         "taxonomy": "Microstomus pacificus",
                         "commonNames": ["Dover Sole"]
                     },
-                    "recordedWeight": 50,
+                    "measuredWeight": 50,
                 },
                 {
                     "type": "wcgop-catch-new",
@@ -513,7 +488,7 @@ Vessel estimates contain data taken straight from the vessel skipper or from the
                         "taxonomy": "Eopsetta jordani",
                         "commonNames": ["Petrale Sole"]
                     },
-                    "recordedWeight": 100,
+                    "measuredWeight": 100,
                 },
             ]
         }
@@ -540,8 +515,8 @@ Extrapolation is used on sorted samples, where the observer weighs a random subs
                         "taxonomy": "Squalus suckleyi",
                         "commonNames": ["Pacific Spiny Dogfish"]
                     },
-                    "recordedWeight": 9.6,
-                    "recordedCount": 6,
+                    "measuredWeight": 9.6,
+                    "measuredCount": 6,
                     "discardReason": "Market"
                 },
                 {
@@ -552,8 +527,8 @@ Extrapolation is used on sorted samples, where the observer weighs a random subs
                         "taxonomy": "Sebastes elongatus",
                         "commonNames": ["Greenstriped Rockfish"]
                     },
-                    "recordedWeight": 28.33,
-                    "recordedCount": 32,
+                    "measuredWeight": 28.33,
+                    "measuredCount": 32,
                     "discardReason": "Market"
                 }
             ]
@@ -570,7 +545,7 @@ More commonly, observers may also take species compositions and record more gran
             "type": "disp-wm-group",
             "disposition": "Discarded",
             "weightMethod": "Extrapolation",
-            // "groupWeight": 2182.6 + 684.9 = 2867.5
+            // "calcualtedWeight": 2182.6 + 684.9 = 2867.5
             "catchItems": [
                 {
                     "type": "wcgop-catch-new",
@@ -581,37 +556,37 @@ More commonly, observers may also take species compositions and record more gran
                         "commonNames": ["Sablefish", "Sablefish (Blackcod)"]
                     },
                     //"calculatedWeight": 2182.6,  // // = RECORDED FISH COUNT * AVG(WEIGHT PER FISH)
-                    "recordedCount": 910,
+                    //"measuredCount": 910,  // total count from observer
                     "baskets": [
                         {
                             "type": "sorted-basket", 
-                            "weight": 51.5,
-                            "count": 20
+                            "measuredWeight": 51.5,
+                            "measuredCount": 20
                         },
                         {
                             "type": "sorted-basket", 
-                            "weight": 59.1,
-                            "count": 30
+                            "measuredWeight": 59.1,
+                            "measuredCount": 30
                         },
                         {
                             "type": "sorted-basket",
-                            "weight": 50.9,
-                            "count": 21
+                            "measuredWeight": 50.9,
+                            "measuredCount": 21
                         },
                         {
                             "type": "sorted-basket",  
-                            "weight": 51.7, 
-                            "count": 20 
+                            "measuredWeight": 51.7, 
+                            "measuredCount": 20 
                         },
                         {
                             "type": "sorted-basket",  
-                            "weight": 38.5,
-                            "count": 14
+                            "measuredWeight": 38.5,
+                            "measuredCount": 14
                         },
                         {
                             "type": "sorted-basket",  
-                            "weight": 60.1, 
-                            "count": 25 
+                            "measuredWeight": 60.1, 
+                            "measuredCount": 25 
                         },
                     ],
                     "discardReason": "Market"
@@ -625,22 +600,22 @@ More commonly, observers may also take species compositions and record more gran
                         "commonNames": ["Pacific Hake"]
                     },
                     // calculatedWeight: 684.9  // = RECORDED FISH COUNT * AVG(WEIGHT PER FISH)
-                    "recordedCount": 576,
+                    "measuredCount": 576,
                     "baskets": [
                         {
                             "type": "sorted-basket",  // made these baskets up as an example
-                            "weight": 23.1, // made up number,
-                            "count": 17 // made up number
+                            "measuredWeight": 23.1, // made up number,
+                            "measuredCount": 17 // made up number
                         },
                         {
                             "type": "sorted-basket",  // made these baskets up as an example
-                            "weight": 44.4, // made up number,
-                            "count": 39 // made up number
+                            "measuredWeight": 44.4, // made up number,
+                            "measuredCount": 39 // made up number
                         },
                         {
                             "type": "sorted-basket",  // made these baskets up as an example
-                            "weight": 8.6, // made up number,
-                            "count": 8 // made up number
+                            "measuredWeight": 8.6, // made up number,
+                            "measuredCount": 8 // made up number
                         }
                     ],
                     "discardReason": "Market"
@@ -667,7 +642,7 @@ Pacific Halibut lengths are used to determine the weight of the fish using a sta
         {
             "type": "disp-wm-group",
             "disposition": "Discarded",
-            //"groupWeight": 115.3 + 23.59 = 138.89
+            //"calculatedWeight": 115.3 + 23.59 = 138.89
             "weightMethod": "PHLB - Length/Weight",
             "catches": [
                 {
@@ -760,8 +735,8 @@ Fixed Gear:
                         "taxonomy": "Anoplopoma fimbria",
                         "commonNames": ["Sablefish", "Sablefish (Blackcod)"]
                     },
-                    "recordedWeight": 2,
-                    "recordedCount": 1,
+                    "measuredWeight": 2,
+                    "measuredCount": 1,
                     "hooksSampled": 2234,  //the same for all catches, should this be stored a level up?
                     "discardReason": "Drop-off"
                 },
@@ -773,8 +748,8 @@ Fixed Gear:
                         "taxonomy": "Sebastolobus alascanus",
                         "commonNames": ["Shortspine Thornyhead"]
                     },
-                    "recordedWeight": 2,
-                    "recordedCount": 1,
+                    "measuredWeight": 2,
+                    "measuredCount": 1,
                     "hooksSampled": 2234,  //the same for all catches, should this be stored a level up?
                     "discardReason": "Predation"
                 }
@@ -794,7 +769,7 @@ CS Trawl Rockfish:
             "type": "disp-wm-group",
             "disposition": "Retained",
             "weightMethod": "Visual Experience",
-            //groupWeight: 1000  // derived value
+            //calculatedWeight: 1000  // derived value, sum of below
             "catchItems": [
                 {
                     "type": "wcgop-catch-new",
@@ -804,7 +779,7 @@ CS Trawl Rockfish:
                         "taxonomy": "Sebastes goodei",
                         "commonNames": ["Chilipepper Rockfish"]
                     },
-                    "recordedWeight": 700,
+                    "measuredWeight": 700,
                 },
                 {
                     "type": "wcgop-catch-new",
@@ -814,7 +789,7 @@ CS Trawl Rockfish:
                         "taxonomy": "Sebastes elongatus",
                         "commonNames": ["Greenstriped Rockfish"]
                     },
-                    "recordedWeight": 200,
+                    "measuredWeight": 200,
                 },
                 {
                     "type": "wcgop-catch-new",
@@ -824,7 +799,7 @@ CS Trawl Rockfish:
                         "taxonomy": "Sebastes pinniger",
                         "commonNames": ["Canary Rockfish"]
                     },
-                    "recordedWeight": 100,
+                    "measuredWeight": 100,
                 }
             ]
         }
@@ -843,7 +818,7 @@ The visual spatial method allows the observer to split the entire trawl alley in
             "type": "disp-wm-group",
             "disposition": "Discarded",
             "weightMethod": "Visual Spatial",
-            // groupWeight: 2014.8  // = SUM(ALL BASKET WEIGHTS) / SAMPLING RATIO OR SUM(CALCULATED WEIGHTS)
+            // calculatedWeight: 2014.8  // = SUM(ALL BASKET WEIGHTS) / SAMPLING RATIO OR SUM(CALCULATED WEIGHTS)
             // "samplingRatio": 0.3333333333333,  // e.g. trawl alley split into 3 sections, 1 was sampled
             "catchItems": [
                 {
@@ -851,8 +826,8 @@ The visual spatial method allows the observer to split the entire trawl alley in
                     "catchNum": 8,
                     "samplingRatio": 0.3333333333333,  // e.g. trawl alley split into 3 sections, 1 was sampled
                     //"calculatedWeight": 104.95 / .333333333 = 314.85
-                    //"recordedWeight": 104.95  // sum of baskets
-                    "recordedCount": 56,  // total fish count taken by observer
+                    //"measuredWeight": 104.95  // sum of baskets
+                    "measuredCount": 56,  // total fish count taken by observer
                     //avgWeight: 1.87 // derived from counted basket
                     "catchContent": {
                         "type": "taxonomy-alias",
@@ -863,12 +838,12 @@ The visual spatial method allows the observer to split the entire trawl alley in
                     "baskets": [
                         {
                             "type": "sorted-basket",
-                            "weight": 62.4,
-                            "count": 33
+                            "measuredWeight": 62.4,
+                            "measuredCount": 33
                         },
                         {
                             "type": "sorted-basket",
-                            "weight": 42.55,
+                            "measuredWeight": 42.55,
                         },
                     ]
                 },
@@ -878,7 +853,7 @@ The visual spatial method allows the observer to split the entire trawl alley in
                     "samplingRatio": 0.3333333333333,  // e.g. trawl alley split into 3 sections, 1 was sampled
                     //"calculatedWeight": 211.65 / .333333333 = 634.95
                     //"recordedWeight": 211.65  // sum of baskets
-                    "recordedCount": 155,  // total fish count taken by observer
+                    "measuredCount": 155,  // total fish count taken by observer
                     //avgWeight: 1.37 // derived from counted basket
                     "catchContent": {
                         "type": "taxonomy-alias",
@@ -889,12 +864,12 @@ The visual spatial method allows the observer to split the entire trawl alley in
                     "baskets": [
                         {
                             "type": "sorted-basket",
-                            "weight": 62.85,
-                            "count": 46
+                            "measuredWeight": 62.85,
+                            "measuredCount": 46
                         },
                         {
                             "type": "sorted-basket",
-                            "weight": 59.05,
+                            "measuredWeight": 59.05,
                         },
                         {
                             "type": "sorted-basket",
@@ -912,7 +887,7 @@ The visual spatial method allows the observer to split the entire trawl alley in
                     "samplingRatio": 0.3333333333333,  // e.g. trawl alley split into 3 sections, 1 was sampled
                     //"calculatedWeight": 48.65 / .333333333 = 145.95
                     //"recordedWeight": 48.65  // sum of baskets
-                    "recordedCount": 24,  // total fish count taken by observer
+                    "measuredCount": 24,  // total fish count taken by observer
                     //avgWeight: 2.03
                     "catchContent": {
                         "type": "taxonomy-alias",
@@ -923,8 +898,8 @@ The visual spatial method allows the observer to split the entire trawl alley in
                     "baskets": [
                         {
                             "type": "sorted-basket",
-                            "weight": 48.65,
-                            "count": 24
+                            "measuredWeight": 48.65,
+                            "measuredCount": 24
                         }
                     ]
                 },
@@ -933,7 +908,7 @@ The visual spatial method allows the observer to split the entire trawl alley in
                     "catchNum": 8,
                     //"calculatedWeight": 116.95 / .33333333 = 350.85
                     //"recordedWeight": 116.95  // sum of baskets
-                    "recordedCount": 49,  // total fish count taken by observer
+                    "measuredCount": 49,  // total fish count taken by observer
                     //avgWeight: 2.39
                     "catchContent": {
                         "type": "taxonomy-alias",
@@ -944,12 +919,12 @@ The visual spatial method allows the observer to split the entire trawl alley in
                     "baskets": [
                         {
                             "type": "sorted-basket",
-                            "weight": 64.1,
-                            "count": 27
+                            "measuredWeight": 64.1,
+                            "measuredCount": 27
                         },
                         {
                             "type": "sorted-basket",
-                            "weight": 52.85
+                            "measuredWeight": 52.85
                         }
                     ]
                 },
@@ -958,7 +933,7 @@ The visual spatial method allows the observer to split the entire trawl alley in
                     "catchNum": 8,
                     //"calculatedWeight": 28.05 / .3333333333 = 84.15
                     //"recordedWeight": 28.05  // sum of baskets
-                    "recordedCount": 20,  // total fish count taken by observer
+                    "measuredCount": 20,  // total fish count taken by observer
                     //avgWeight: 1.4
                     "catchContent": {
                         "type": "taxonomy-alias",
@@ -969,8 +944,8 @@ The visual spatial method allows the observer to split the entire trawl alley in
                     "baskets": [
                         {
                             "type": "sorted-basket",
-                            "weight": 28.05,
-                            "count": 20
+                            "measuredWeight": 28.05,
+                            "measuredCount": 20
                         }
                     ]
                 },
@@ -979,7 +954,7 @@ The visual spatial method allows the observer to split the entire trawl alley in
                     "catchNum": 8,
                     //"calculatedWeight": 161.35 / .333333333 = 484.05
                     //"recordedWeight": 161.35  // sum of baskets
-                    "recordedCount": 103,  // total fish count taken by observer
+                    "measuredCount": 103,  // total fish count taken by observer
                     //avgWeight: 1.57
                     "catchContent": {
                         "type": "taxonomy-alias",
@@ -990,16 +965,16 @@ The visual spatial method allows the observer to split the entire trawl alley in
                     "baskets": [
                         {
                             "type": "sorted-basket",
-                            "weight": 64.5,
-                            "count": 41
+                            "measuredWeight": 64.5,
+                            "measuredCount": 41
                         },
                         {
                             "type": "sorted-basket",
-                            "weight": 59.25
+                            "measuredWeight": 59.25
                         },
                         {
                             "type": "sorted-basket",
-                            "weight": 37.5
+                            "measuredWeight": 37.5
                         }
                     ]
                 },
