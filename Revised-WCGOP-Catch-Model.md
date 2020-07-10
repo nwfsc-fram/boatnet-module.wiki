@@ -834,7 +834,182 @@ CS Trawl Rockfish:
 ***
 
 #### Visual Spatial
+The visual spatial method allows the observer to split the entire trawl alley into sections and sample one or more of the sections, instead of the entire haul.  The ratio value indicates the proportion of sections sampled, e.g. if the alley was divided into 4 sections and 1 was sampled the ratio = 0.25.  The total catch weight for a sample is then SUM(WEIGHTS COLLECTED) * 1/RATIO.  To maintain a flexible model, it seems this ratio should be stored with the sub-level catch items documents, unless it can be determined that, if there are multiple samples with WM 15, they must always have the same ratio.
 
+
+{   //41913 haul 2
+    "catches": [
+        {
+            "type": "disp-wm-group",
+            "disposition": "Discarded",
+            "weightMethod": "Visual Spatial",
+            // groupWeight: 2014.8  // = SUM(ALL BASKET WEIGHTS) / SAMPLING RATIO OR SUM(CALCULATED WEIGHTS)
+            // "samplingRatio": 0.3333333333333,  // e.g. trawl alley split into 3 sections, 1 was sampled
+            "catchItems": [
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 8,
+                    "samplingRatio": 0.3333333333333,  // e.g. trawl alley split into 3 sections, 1 was sampled
+                    //"calculatedWeight": 104.95 / .333333333 = 314.85
+                    //"recordedWeight": 104.95  // sum of baskets
+                    "recordedCount": 56,  // total fish count taken by observer
+                    //avgWeight: 1.87 // derived from counted basket
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Merluccius productus",
+                        "commonNames": ["Pacific Hake"]
+                    },
+                    "discardReason": "Market",
+                    "baskets": [
+                        {
+                            "type": "sorted-basket",
+                            "weight": 62.4,
+                            "count": 33
+                        },
+                        {
+                            "type": "sorted-basket",
+                            "weight": 42.55,
+                        },
+                    ]
+                },
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 8,
+                    "samplingRatio": 0.3333333333333,  // e.g. trawl alley split into 3 sections, 1 was sampled
+                    //"calculatedWeight": 211.65 / .333333333 = 634.95
+                    //"recordedWeight": 211.65  // sum of baskets
+                    "recordedCount": 155,  // total fish count taken by observer
+                    //avgWeight: 1.37 // derived from counted basket
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Sebastes diploproa",
+                        "commonNames": ["Splitnose Rockfish"]
+                    },
+                    "discardReason": "Market",
+                    "baskets": [
+                        {
+                            "type": "sorted-basket",
+                            "weight": 62.85,
+                            "count": 46
+                        },
+                        {
+                            "type": "sorted-basket",
+                            "weight": 59.05,
+                        },
+                        {
+                            "type": "sorted-basket",
+                            "weight": 57.85,
+                        },
+                        {
+                            "type": "sorted-basket",
+                            "weight": 31.9,
+                        },
+                    ]
+                },
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 8,
+                    "samplingRatio": 0.3333333333333,  // e.g. trawl alley split into 3 sections, 1 was sampled
+                    //"calculatedWeight": 48.65 / .333333333 = 145.95
+                    //"recordedWeight": 48.65  // sum of baskets
+                    "recordedCount": 24,  // total fish count taken by observer
+                    //avgWeight: 2.03
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Anoplopoma fimbria",
+                        "commonNames": ["Sablefish"]
+                    },
+                    "discardReason": "Market",
+                    "baskets": [
+                        {
+                            "type": "sorted-basket",
+                            "weight": 48.65,
+                            "count": 24
+                        }
+                    ]
+                },
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 8,
+                    //"calculatedWeight": 116.95 / .33333333 = 350.85
+                    //"recordedWeight": 116.95  // sum of baskets
+                    "recordedCount": 49,  // total fish count taken by observer
+                    //avgWeight: 2.39
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Atheresthes stomias",
+                        "commonNames": ["Arrowtooth Flounder"]
+                    },
+                    "discardReason": "Market",
+                    "baskets": [
+                        {
+                            "type": "sorted-basket",
+                            "weight": 64.1,
+                            "count": 27
+                        },
+                        {
+                            "type": "sorted-basket",
+                            "weight": 52.85
+                        }
+                    ]
+                },
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 8,
+                    //"calculatedWeight": 28.05 / .3333333333 = 84.15
+                    //"recordedWeight": 28.05  // sum of baskets
+                    "recordedCount": 20,  // total fish count taken by observer
+                    //avgWeight: 1.4
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Hydrolagus colliei",
+                        "commonNames": ["Spotted Ratfish"]
+                    },
+                    "discardReason": "Market",
+                    "baskets": [
+                        {
+                            "type": "sorted-basket",
+                            "weight": 28.05,
+                            "count": 20
+                        }
+                    ]
+                },
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 8,
+                    //"calculatedWeight": 161.35 / .333333333 = 484.05
+                    //"recordedWeight": 161.35  // sum of baskets
+                    "recordedCount": 103,  // total fish count taken by observer
+                    //avgWeight: 1.57
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Sebastes crameri",
+                        "commonNames": ["Darkblotched Rockfish"]
+                    },
+                    "discardReason": "Market",
+                    "baskets": [
+                        {
+                            "type": "sorted-basket",
+                            "weight": 64.5,
+                            "count": 41
+                        },
+                        {
+                            "type": "sorted-basket",
+                            "weight": 59.25
+                        },
+                        {
+                            "type": "sorted-basket",
+                            "weight": 37.5
+                        }
+                    ]
+                },
+            ]
+        }
+    ]
+}
 ***
+#### Open Questions
+* How do we store calculated weights?  Seems like we shouldn't store them, but up for debate...
+* Where should the ratio value be stored?  at the disp-wm grouping, or underneath?
 
 #### PHLB Length Weight Extrapolation
