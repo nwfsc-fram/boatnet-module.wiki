@@ -836,7 +836,7 @@ CS Trawl Rockfish:
 #### Visual Spatial
 The visual spatial method allows the observer to split the entire trawl alley into sections and sample one or more of the sections, instead of the entire haul.  The ratio value indicates the proportion of sections sampled, e.g. if the alley was divided into 4 sections and 1 was sampled the ratio = 0.25.  The total catch weight for a sample is then SUM(WEIGHTS COLLECTED) * 1/RATIO.  To maintain a flexible model, it seems this ratio should be stored with the sub-level catch items documents, unless it can be determined that, if there are multiple samples with WM 15, they must always have the same ratio.
 
-
+```js
 {   //41913 haul 2
     "catches": [
         {
@@ -1007,9 +1007,12 @@ The visual spatial method allows the observer to split the entire trawl alley in
         }
     ]
 }
-***
+```
 #### Open Questions
 * How do we store calculated weights?  Seems like we shouldn't store them, but up for debate...
 * Where should the ratio value be stored?  at the disp-wm grouping, or underneath?
+***
+
+
 
 #### PHLB Length Weight Extrapolation
