@@ -43,7 +43,7 @@ An abbreviated structure is as follows:
 
 ***
 
-### Catch Weight Methods
+### Weight Methods Summary Table
 
 The weight methods used by observers in the field will determine what attributes will be stored in the sub-level catch documents.  These attributes will be used to calculate the total weight for each sub-level catch, as well as the total weight for each dispWmGroup.
 
@@ -73,7 +73,7 @@ The following are the available weight methods and corresponding catch weight ca
 
 ***
 
-#### Actual Weight - Whole Haul
+#### Actual Weight Whole Haul
 This weight method is used primarily with the ZMIS Catch Category in the legacy system and is a sum of all species weight.  Observers use this method when they are able to weigh the entire grouping.  However, some sorted samples may be weighed, but count of fish is not taken (see last wcgop-catch-new):
 
 ```js
@@ -155,7 +155,7 @@ Other Notes
 
 ***
 
-#### Actual Weight - Subsample
+#### Actual Weight Subsample
 This weight method is identical to Actual Weight - Whole Haul, except the observer does not sort the entire catch.  Instead, part of the catch is sorted, counted, and weighed, while the unsorted catch is weighed in bulk.  The below example demonstrates how a combination of Catch Grouping and Taxonomy can be used in a parent-child scenario.  The example also labels the "sorted" samples as single baskets, whether or not they are actually are "basketed" samples:
 
 ```js
@@ -324,7 +324,7 @@ The BWD weight method uses "unsorted CATCH ADDITIONAL BASKETS" to calculate the 
 
 ***
 
-#### Obs. Total Catch - Retained
+#### OTC minus Retained
 OTC - Retained is used when the observer is unable to sample effectively.  The observer takes a visual estimate of the entire haul, estimates the weight of retained fish using another sample method, and subtracts the retained from the whole haul visual estimate.  We'll need to figure out how to store this value, because it depends on other retained catch values outside of the immediate catch document.  There may be sorted species composition samples associated with this catch, but these weights are not used to arrive at total catch weight for the sample.
 ```js
 {   //cs trip 28604, haul 2, catch 1 (ZMIS)
