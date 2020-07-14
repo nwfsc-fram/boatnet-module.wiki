@@ -2,28 +2,27 @@
 [Summary](#summary)    
 [Summary Table](#tbl)    
 [WM Examples](#egs)
-
-[WM1: Actual Weight](#1)    
-[WM2: Bin/trawl alley estimate](#2)    
-[WM3: Basket Weight Determination](#3)    
-[WM4: Visual Estimate](#4)    
-[WM5: OTC Minus Retained](#5)    
-[WM6: Other](#6)    
-[WM7: Vessel Estimate](#7)    
-[WM8: Extrapolation (Trawl)](#8a)    
-[WM8: Extrapolation (Fixed Gear)](#8b)  
-[WM9: Length/Weight (PHLB)](#9)    
-[WM10: Codend](#10)    
-[WM11: Retained + Discard](#11)    
-[WM12: Delivery Weights](#12)    
-[WM 13: Tally Sample](#13)    
-[WM14: Visual Experience](#14)    
-[WM15: Visual Spatial](#15)    
-[WM16: Visual Temporal](#16)    
-[WM17: Visual Baskets](#17)        
-[WM19: PHLB Length/Weight Extrapolation](#19)    
-[WM20: Actual Weight - Whole Haul](#20)    
-[WM21: Actual Weight - Subsample](#21)    
+* [WM1: Actual Weight](#1)    
+* [WM2: Bin/trawl alley estimate](#2)    
+* [WM3: Basket Weight Determination](#3)    
+* [WM4: Visual Estimate](#4)    
+* [WM5: OTC Minus Retained](#5)    
+* [WM6: Other](#6)    
+* [WM7: Vessel Estimate](#7)    
+* [WM8: Extrapolation (Trawl)](#8a)    
+* [WM8: Extrapolation (Fixed Gear)](#8b)  
+* [WM9: Length/Weight (PHLB)](#9)    
+* [WM10: Codend](#10)    
+* [WM11: Retained + Discard](#11)    
+* [WM12: Delivery Weights](#12)    
+* [WM 13: Tally Sample](#13)    
+* [WM14: Visual Experience](#14)    
+* [WM15: Visual Spatial](#15)    
+* [WM16: Visual Temporal](#16)    
+* [WM17: Visual Baskets](#17)        
+* [WM19: PHLB Length/Weight Extrapolation](#19)    
+* [WM20: Actual Weight - Whole Haul](#20)    
+* [WM21: Actual Weight - Subsample](#21)    
 
 <a name="summary"/>
 
@@ -592,25 +591,25 @@ Pacific Halibut lengths are used to determine the weight of the fish using a sta
                             "type": "wcgop-specimen",
                             "biosampleMethod": "Random",
                             "viability": "P",
-                            "length": 92
+                            "length": 92  //convertedWeight: 21.2
                         },
                         {
                             "type": "wcgop-specimen",
                             "biosampleMethod": "Random",
                             "viability": "P",
-                            "length": 101
+                            "length": 101  //convertedWeight: 28.7
                         },
                         {
                             "type": "wcgop-specimen",
                             "biosampleMethod": "Random",
                             "viability": "E",
-                            "length": 104
+                            "length": 104  //convertedWeight: 31.6
                         },
                         {
                             "type": "wcgop-specimen",
                             "biosampleMethod": "Random",
                             "viability": "E",
-                            "length": 106
+                            "length": 106  //convertedWeight: 33.6
                         }
                     ]
                 },
@@ -628,7 +627,7 @@ Pacific Halibut lengths are used to determine the weight of the fish using a sta
                         {
                             "type": "wcgop-specimen",
                             "biosampleMethod": "PHLB Visual Length Estimate",
-                            "length": 95
+                            "length": 95  //convertedWeight: 23.59
                         }
                     ]
                 }
