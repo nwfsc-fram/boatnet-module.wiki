@@ -1,4 +1,33 @@
-### Summary
+### Table of Contents  
+[Summary](#summary)    
+[Summary Table](#tbl)    
+[WM Examples](#egs)
+
+[WM1: Actual Weight](#1)    
+[WM2: Bin/trawl alley estimate](#2)    
+[WM3: Basket Weight Determination](#3)    
+[WM4: Visual Estimate](#4)    
+[WM5: OTC Minus Retained](#5)    
+[WM6: Other](#6)    
+[WM7: Vessel Estimate](#7)    
+[WM8: Extrapolation (Trawl)](#8a)    
+[WM8: Extrapolation (Fixed Gear)](#8b)  
+[WM9: Length/Weight (PHLB)](#9)    
+[WM10: Codend](#10)    
+[WM11: Retained + Discard](#11)    
+[WM12: Delivery Weights](#12)    
+[WM 13: Tally Sample](#13)    
+[WM14: Visual Experience](#14)    
+[WM15: Visual Spatial](#15)    
+[WM16: Visual Temporal](#16)    
+[WM17: Visual Baskets](#17)        
+[WM19: PHLB Length/Weight Extrapolation](#19)    
+[WM20: Actual Weight - Whole Haul](#20)    
+[WM21: Actual Weight - Subsample](#21)    
+
+<a name="summary"/>
+
+### Summary   
 The WCGOP catch typescript interface serves as template used to store data related to sampling done within each haul of a WCGOP-observed trip.  Under the revised catch model, catch data is stored in an array under the [WcgopOperation](https://github.com/nwfsc-fram/boatnet-module/blob/bn-models/bn-models/src/models/wcgop/wcgop-operation.ts) interface.  Each catch document in the operations array should have a top-level document that conforms to the [dispWMGroup](https://github.com/nwfsc-fram/boatnet-module/blob/bn-models/bn-models/src/models/wcgop/dispWMGroup.ts) interface, which groups catch data based on the weight method and disposition recorded.  Each top-level catch document in this array will also contain an array of sub-catch items using the [WcgopCatchNew](https://github.com/nwfsc-fram/boatnet-module/blob/bn-models/bn-models/src/models/wcgop/wcgop-catch-new.ts) interface, where data related to sampling will be stored.  WcgopCatchNew extends the [BaseCatch](https://github.com/nwfsc-fram/boatnet-module/blob/bn-models/bn-models/src/models/_base/base-catch.ts) interface, making base attributes from that interface available as well.  The option to make these sub-catch items recursive is still available.  Whether recursion is needed for WCGOP catch data is TBD.
 
 An abbreviated structure is as follows:
@@ -48,188 +77,63 @@ Current Decisions that need to be made:
 
 ***
 
-### Weight Methods Summary Table
+<a name="tbl"/>
+
+## Weight Methods Table
 
 The weight methods used by observers in the field will determine what attributes will be stored in the sub-level catch documents.  These attributes will be used to calculate the total weight for each sub-level catch, as well as the total weight for each dispWmGroup.
 
 The following are the available weight methods and corresponding catch weight calculations:
 
-| Weight Method | WM ID | Catch Weight Equation | Gear | Description |
+| Weight Method | WM ID | Catch Weight Equation | Gear | Active |
 | ------------- | ------| -------- | ----------- | ------------ |
-| Actual Weight - Whole Haul | 20 | = SUM(CATCH ITEM WEIGHTS) + SUM(BASKET WEIGHTS) | TRAWL | Sum of all weights taken |
-| Actual Weight - Subsample | 21 | = SUM(CATCH ITEM WEIGHTS) + SUM(BASKET WEIGHTS) | TRAWL | |
-| Basket Weight Determination | 3 | = AVG(WEIGHT FULL BASKETS) * COUNT(FULL BASKETS) + PARTIAL BASKET WEIGHT | TRAWL | Find average basket weight, apply to unweighed baskets, then total |
-| Obs. Total Catch - Retained | 5 | = OTC - SUM(RETAINED WEIGHT) | TRAWL | Take estimated total for catch and subtract retained |
-| Other | 6 | Direct Entry (No Calculation) | TRAWL & FIXED | |
-| Vessel Estimate | 7 | Direct Entry (No Calculation) | TRAWL | |
-| Extrapolation | 8 | = SUM(CATCH ITEM WEIGHTS) / COUNT(FISH WEIGHED) X COUNT(TOTAL FISH) | TRAWL | Count and weigh subsample, extrapolate out |
-| Extrapolation | 8 | = SUM(CATCH ITEM WEIGHTS) / COUNT(HOOKS SAMPLED) X TOTAL HOOKS SAMPLED | FIXED | |
-| PHLB - Length/Weight | 9 | Length of PHLB converted to weight | TRAWL | Lengths of Halibut taken, then converted w/ ratio |
-| Tally Sample | 13 | TBD | TRAWL | |
-| Visual Experience | 14 | Direct Entry (No Calculation) | TRAWL & FIXED | |
-| Visual Spatial | 15 | = (SUM(CATCH ITEM WEIGHTS) + SUM(BASKET WEIGHTS)) / COUNT(SECTIONS SAMPLED) X COUNT(TOTAL SECTIONS) | TRAWL | |
-| PHLB Length Weight Extrapolation | 19 | TBD | TRAWL | Too many PHLB to lenght all, extrapolate out |
+| Actual Weight | 1 | | | NO |
+| Bin/trawl alley estimate | 2 | | | Don't think so |
+| Basket Weight Determination | 3 | = AVG(WEIGHT FULL BASKETS) * COUNT(FULL BASKETS) + PARTIAL BASKET WEIGHT | TRAWL | YES |
+| Obs. Total Catch - Retained | 5 | = OTC - SUM(RETAINED WEIGHT) | TRAWL | YES |
+| Other | 6 | Direct Entry (No Calculation) | TRAWL & FIXED | YES |
+| Vessel Estimate | 7 | Direct Entry (No Calculation) | TRAWL | YES |
+| Extrapolation | 8 | = SUM(CATCH ITEM WEIGHTS) / COUNT(FISH WEIGHED) X COUNT(TOTAL FISH) | TRAWL | YES |
+| Extrapolation | 8 | = SUM(CATCH ITEM WEIGHTS) / COUNT(HOOKS SAMPLED) X TOTAL HOOKS SAMPLED | FIXED | MAYBE |
+| PHLB - Length/Weight | 9 | Length of PHLB converted to weight | TRAWL | YES |
+| Codend | 10 |  | | NO |
+| Retained + Discard | 11 |  | | MAYBE |
+| Delivery weights | 12 |  | | NO |
+| Tally Sample | 13 | TBD | TRAWL | YES |
+| Visual Experience | 14 | Direct Entry (No Calculation) | TRAWL & FIXED | YES |
+| Visual Spatial | 15 | = (SUM(CATCH ITEM WEIGHTS) + SUM(BASKET WEIGHTS)) / COUNT(SECTIONS SAMPLED) X COUNT(TOTAL SECTIONS) | TRAWL | YES |
+| Visual Temporal | 16 | TBD | TBD | NO |
+| Visual Baskets | 17 | TBD | TBD | NO |
+| PHLB Length Weight Extrapolation | 19 | TBD | TRAWL | YES |
+| Actual Weight - Whole Haul | 20 | = SUM(CATCH ITEM WEIGHTS) + SUM(BASKET WEIGHTS) | TRAWL | YES |
+| Actual Weight - Subsample | 21 | = SUM(CATCH ITEM WEIGHTS) + SUM(BASKET WEIGHTS) | TRAWL | YES |
+
 
 *Need to determine how certain weight methods that use parameters like Observer Total Weight, retained etc will work within suggested design
 
 ***
+<a name="egs"/>
 
 ### Catch Examples Using Different Weight Methods
 
 ***
 
-#### Actual Weight Whole Haul
-This weight method is used primarily with the ZMIS Catch Category in the legacy system and is a sum of all species weight.  Observers use this method when they are able to weigh the entire grouping.  However, some sorted samples may be weighed, but count of fish is not taken (see last wcgop-catch-new):
+<a name="1"/>
 
-```js
-{
-    // CS trip 38407, haul 8, ZMIS
-    "catches": [
-        {
-            "type": "disp-wm-group",
-            "disposition": "Discarded",
-            "weightMethod": "Actual Weight - Whole Haul",
-            //"calculatedWeight": 176.1,  // sum of weights below
-            "catchItems": [
-                {
-                    "type": "wcgop-catch-new",
-                    "catchNum": 1,
-                    "catchContent": {
-                        "type": "taxonomy-alias",
-                        "taxonomy": "Squalus suckleyi",
-                        "commonNames": ["Pacific Spiny Dogfish"]
-                    },
-                    "measuredWeight": 139.45,
-                    "measuredCount": 15,
-                    //"avgWeight": 9.3 //derived value, should we store this?
-                    "discardReason": "Market"
-                },
-                {
-                    "type": "wcgop-catch-new",
-                    "catchNum": 1,
-                    "catchContent": {
-                        "type": "taxonomy-alias",
-                        "taxonomy": "Merluccius productus",
-                        "commonNames": ["Pacific Hake"]
-                    },
-                    "measuredWeight": 3.05,
-                    "measuredCount": 1,
-                    "avgWeight": 3.05 //derived value, should we store this?
-                    "discardReason": "Market"
-                },
-                {
-                    "type": "wcgop-catch-new",
-                    "catchNum": 1,
-                    "catchContent": {
-                        "type": "taxonomy-alias",
-                        "taxonomy": "Bathyraja kincaidii",
-                        "commonNames": ["Sandpaper Skate"]
-                    },
-                    // "calculatedWeight": 33.6,  // sum of basket wts
-                    // "calculatedCount": 15, // derived here using fish avg weight, = 33.6 / 2.22
-                    // "avgWeight": 2.22, // comes from first basket, = 25.6 / 12
-                    "baskets": [
-                        {
-                            "type": "sorted-basket",  // made these baskets up as an example
-                            "measuredWeight": 25.6, // made up number,
-                            "measuredCount": 12 // made up number
-                        },
-                        {
-                            "type": "sorted-basket",
-                            "measuredWeight": 8.2
-                            // basket count was not collected
-                        }
-                    ],
-                    "discardReason": "Market"
-                }
-            ]
-        }
-    ]
-}
-```
-
-Open Questions:
-* Should the weights always be tucked into baskets?  Even if there's a single basket, it would allow for storing a flexible number of baskets.  In some cases the observer will take a single basket, count and weigh.  In other instances the observer will take multiple, and only count for a single basket.
-* Should be store derived Catch Weight val (sum of all item weights) in the top-level grouping?
-* Should add another level that groups by catch num?  Grouping by WM & disposition effectively eliminates the need for catchNum...
-
-Other Notes
-* CAB is never used with this WM in Oracle
-* Almost always used with ZMIS
-* These may have baskets, which will add up to the sub-level catch weight
+#### WM1: Actual Weight
+Deactivated
 
 ***
 
-#### Actual Weight Subsample
-This weight method is identical to Actual Weight - Whole Haul, except the observer does not sort the entire catch.  Instead, part of the catch is sorted, counted, and weighed, while the unsorted catch is weighed in bulk.  The below example demonstrates how a combination of Catch Grouping and Taxonomy can be used in a parent-child scenario.  The example also labels the "sorted" samples as single baskets, whether or not they are actually are "basketed" samples:
+<a name="2"/>
 
-```js
-{
-    // cs trip 38540, haul 4, catch 2 (THDS)
-    "catches": [
-        {
-            "type": "disp-wm-group",
-            "disposition": "Discarded",
-            "weightMethod": "Actual Weight - Subsample",
-            // "calculatedWeight": 81.45, // SUM(CIHLD CATCH WEIGHTS), for total groupings
-            "catchItems": [
-                {
-                    "type": "wcgop-catch-new",
-                    "catchNum": 2,
-                    //"calculatedWeight": 81.45,  // SUM(UNSORTED BASKET WEIGHT) + SUM(SORTED BASKET WEIGHT), only for specific catch
-                    "catchContent": {
-                        'type': 'catch-grouping',
-                        'code': 'THDS',
-                        'name': 'Thornyhead Unspecified',
-                    },
-                    'baskets':[  // equivalent to Catch Additional Baskets
-                        {
-                            "type": "unsorted-basket-full",
-                            "measuredWeight": 23.55
-                        },
-                        {
-                            "type": "unsorted-basket-full",
-                            "measuredWeight": 30.25
-                        },
-                        {
-                            "type": "unsorted-basket-full",
-                            "measuredWeight": 11.95
-                        }
-                    ],
-                    'children': [
-                        {
-                            "type": "wcgop-catch-new",
-                            "catchContent": {
-                                "type": "taxonomy-alias",
-                                "taxonomy": "Sebastolobus alascanus",
-                                "commonNames": ["Shortspine Thornyhead"],
-                            },
-                            "measuredWeight": 7,
-                            "measuredCount": 24
-                            "discardReason": "Market"
-                            
-                        },
-                        {
-                            "type": "wcgop-catch-new",
-                            "catchContent": {
-                                "type": "taxonomyAlias",
-                                "taxonomy": "Sebastolobus altivelis",
-                                "commonNames": ["Longspine Thornyhead"]
-                            },
-                            "measuredWeight": 8.7,
-                            "measuredCount": 49
-                        }
-                    ]        
-                }
-            ]
-        }
-    ]
-}
-```
-
+#### WM2: Bin/trawl alley estimate
+Deactivated
 ***
 
-#### Basket Weight Determination
+<a name="3"/>
+
+#### WM3: Basket Weight Determination
 The BWD weight method uses "unsorted CATCH ADDITIONAL BASKETS" to calculate the weight of the catch.  This is confusing, as in most cases the catch category is species specific, or ZMIS is used and specific species are identified, so effectively these baskets are sorted.  For example, if ZMIS is used as a catch category in Oracle, species are identified, the catch additional baskets are assumed to consist of only the species specified...
 ```js
 {
@@ -329,7 +233,17 @@ The BWD weight method uses "unsorted CATCH ADDITIONAL BASKETS" to calculate the 
 
 ***
 
-#### OTC minus Retained
+<a name="4"/>
+
+#### WM4: Visual Estimate
+Deactivated
+
+***
+
+<a name="5"/>
+
+#### WM5: OTC Minus Retained
+
 OTC - Retained is used when the observer is unable to sample effectively.  The observer takes a visual estimate of the entire haul, estimates the weight of retained fish using another sample method, and subtracts the retained from the whole haul visual estimate.  We'll need to figure out how to store this value, because it depends on other retained catch values outside of the immediate catch document.  There may be sorted species composition samples associated with this catch, but these weights are not used to arrive at total catch weight for the sample.
 ```js
 {   //cs trip 28604, haul 2, catch 1 (ZMIS)
@@ -401,7 +315,10 @@ Open Questions:
 
 ***
 
-#### Other
+<a name="6"/>
+
+#### WM6: Other
+
 Other weight method covers all other circumstances where the observer was unable to follow a set weight method, for whatever reason.  Usually this entry is accompanied by a note describing the observers actions.  The example below lists several catches with "Other" WM in the same haul.  The catch weight is a directly entered value, and is not calculated, hence the need for a "recordedWeight" attribute to denote this value is not dependent on any other parameters:
 ```js
 {   // CS trip 35247, haul 2
@@ -462,9 +379,12 @@ Other weight method covers all other circumstances where the observer was unable
     ]
 }
 ```
+
 ***
 
-#### Vessel Estimate
+<a name="7"/>
+
+#### WM7: Vessel Estimate
 Vessel estimates contain data taken straight from the vessel skipper or from the vessel logbook.  Appears to be used predominantly for retained catch, and is not allowed for use with IFQ rockfish species:
 ```js
 {   // cs trip 42036, haul 2
@@ -500,9 +420,12 @@ Vessel estimates contain data taken straight from the vessel skipper or from the
     ]
 }
 ```
+
 ***
 
-#### Extrapolation (Trawl)
+<a name="8a"/>
+
+#### 8: Extrapolation (Trawl)
 Extrapolation is used on sorted samples, where the observer weighs a random subset of individual fish, determines the average weight per fish, and then applies that average to the total count of fish to arrive at a catch weight value.  Need to confirm, but it appears observers may do the calculation on their own, in which case only a weight and count are entered into the database:
 ```js
 {   // cs trip 37953, haul 2
@@ -633,12 +556,16 @@ More commonly, observers may also take species compositions and record more gran
 
 ***
 
-#### Extrapolation (Fixed Gear)
+<a name="8b"/>
+
+#### WM8: Extrapolation (Fixed Gear)
 Didn't find any examples where fixed gear used this weight method after 2005
 
 ***
 
-#### PHLB - Length/Weight
+<a name="9"/>
+
+#### 9: Length/Weight (PHLB)
 Pacific Halibut lengths are used to determine the weight of the fish using a standardized length-to-weight ratio.  Individual fish lengths are stored in the specimens array under wcgop-catch-new:
 
 ```js
@@ -716,11 +643,36 @@ Pacific Halibut lengths are used to determine the weight of the fish using a sta
 
 ***
 
-#### Tally Sample
+<a name="10"/>
+
+#### WM10: Codend
+Deactivated
 
 ***
 
-#### Visual Experience
+<a name="11"/>
+
+#### WM11: Retained + Discard
+Deactivated?
+
+***
+
+<a name="12"/>
+
+#### WM12: Delivery Weights
+Deactivated
+
+***
+
+<a name="13"/>
+
+#### WM13: Tally Sample
+
+***
+
+<a name="14"/>
+
+#### WM14: Visual Experience
 The Visual Experience method is a directly recorded estimate by the observer.  This method is used when the haul or individual animal is too large to sample, the haul is dumped overboard, for a retained IFQ rockfish species, or some other reason the observer cannot do a more specific sample.  Used for both Fixed Gear and Trawl.  Species compositions may exist, but are not used to calculate total catch weight.
 
 Fixed Gear:
@@ -811,9 +763,12 @@ CS Trawl Rockfish:
     ]
 }
 ```
+
 ***
 
-#### Visual Spatial
+<a name="15"/>
+
+#### WM15: Visual Spatial
 The visual spatial method allows the observer to split the entire trawl alley into sections and sample one or more of the sections, instead of the entire haul.  The ratio value indicates the proportion of sections sampled, e.g. if the alley was divided into 4 sections and 1 was sampled the ratio = 0.25.  The total catch weight for a sample is then SUM(WEIGHTS COLLECTED) * 1/RATIO.  To maintain a flexible model, it seems this ratio should be stored with the sub-level catch items documents, unless it can be determined that, if there are multiple samples with WM 15, they must always have the same ratio.
 
 ```js
@@ -991,8 +946,240 @@ The visual spatial method allows the observer to split the entire trawl alley in
 #### Open Questions
 * How do we store calculated weights?  Seems like we shouldn't store them, but up for debate...
 * Where should the ratio value be stored?  at the disp-wm grouping, or underneath?
+
 ***
 
+<a name="16"/>
+
+#### WM16: Visual Temporal
+Deactivated
+
+***
+
+<a name="17"/>
+
+#### WM17: Visual Baskets
+Deactivated
+
+***
+
+<a name="19"/>
+
+#### WM19: PHLB length weight extrapolation
+WM 19 is identical to to WM 9, except is used when the observer is unable to length all the halibut caught.  Instead, the observer counts all halibut and (usually) enters a viability for each, and then attempts to randomly measure at least 10 halibut.  Catch weight is calculated by using the average length of the measured fish to arrive an extrapolated weight for the fish not measured.  Fish actually measured are weighted using the length-to-weight conversion factor:
+```js
+{   // le trip 40380, haul 1
+    "catches": [
+        {
+            "type": "disp-wm-group",
+            "disposition": "Discarded",
+            "weightMethod": "PHLB length weight extrapolation",
+            "catchItems": [
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 3,
+                    //calculatedWeight: 114.82  // SUM(CONVERTED WEIGHTS) + SUM(EXTRAPOLATED WEIGHTS)
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Hippoglossus stenolepis",
+                        "commonNames": ["Pacific Halibut"]
+                    },
+                    "discardReason": "Regulation",
+                    "measuredCount": 9,
+                    "specimens": [
+                        {
+                            "type": "wcgop-specimen",
+                            "biosampleMethod": "Outside and Random",
+                            "viability": "MI",
+                            "length": 80  //converted weight: 13.5 lbs
+                        },
+                        {
+                            "type": "wcgop-specimen",
+                            "biosampleMethod": "Outside and Random",
+                            "viability": "MI",
+                            "length": 83 //converted weight: 15.2 lbs
+                        },
+                        {
+                            "type": "wcgop-specimen",
+                            "biosampleMethod": "Outside and Random",
+                            "viability": "MI",
+                            "length": 69 //converted weight: 8.4 lbs
+                        },
+                        {
+                            "type": "wcgop-specimen",
+                            "biosampleMethod": "Outside and Random",
+                            "viability": "MI",
+                            "length": 83 //converted weight: 15.2 lbs
+                        },
+                        {
+                            "type": "wcgop-specimen",
+                            "biosampleMethod": "Outside and Random",
+                            "viability": "MI",
+                            "length": 76 //converted weight: 11.4 lbs
+                        },
+                    ]
+                }
+            ]
+        }
+    ]
+}
+```
+
+***
+
+<a name="20"/>
+
+#### WM20: Actual Weight - Whole Haul
+
+This weight method is used primarily with the ZMIS Catch Category in the legacy system and is a sum of all species weight.  Observers use this method when they are able to weigh the entire grouping.  However, some sorted samples may be weighed, but count of fish is not taken (see last wcgop-catch-new):
+
+```js
+{
+    // CS trip 38407, haul 8, ZMIS
+    "catches": [
+        {
+            "type": "disp-wm-group",
+            "disposition": "Discarded",
+            "weightMethod": "Actual Weight - Whole Haul",
+            //"calculatedWeight": 176.1,  // sum of weights below
+            "catchItems": [
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 1,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Squalus suckleyi",
+                        "commonNames": ["Pacific Spiny Dogfish"]
+                    },
+                    "measuredWeight": 139.45,
+                    "measuredCount": 15,
+                    //"avgWeight": 9.3 //derived value, should we store this?
+                    "discardReason": "Market"
+                },
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 1,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Merluccius productus",
+                        "commonNames": ["Pacific Hake"]
+                    },
+                    "measuredWeight": 3.05,
+                    "measuredCount": 1,
+                    "avgWeight": 3.05 //derived value, should we store this?
+                    "discardReason": "Market"
+                },
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 1,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Bathyraja kincaidii",
+                        "commonNames": ["Sandpaper Skate"]
+                    },
+                    // "calculatedWeight": 33.6,  // sum of basket wts
+                    // "calculatedCount": 15, // derived here using fish avg weight, = 33.6 / 2.22
+                    // "avgWeight": 2.22, // comes from first basket, = 25.6 / 12
+                    "baskets": [
+                        {
+                            "type": "sorted-basket",  // made these baskets up as an example
+                            "measuredWeight": 25.6, // made up number,
+                            "measuredCount": 12 // made up number
+                        },
+                        {
+                            "type": "sorted-basket",
+                            "measuredWeight": 8.2
+                            // basket count was not collected
+                        }
+                    ],
+                    "discardReason": "Market"
+                }
+            ]
+        }
+    ]
+}
+```
+
+Open Questions:
+* Should the weights always be tucked into baskets?  Even if there's a single basket, it would allow for storing a flexible number of baskets.  In some cases the observer will take a single basket, count and weigh.  In other instances the observer will take multiple, and only count for a single basket.
+* Should be store derived Catch Weight val (sum of all item weights) in the top-level grouping?
+* Should add another level that groups by catch num?  Grouping by WM & disposition effectively eliminates the need for catchNum...
+
+Other Notes
+* CAB is never used with this WM in Oracle
+* Almost always used with ZMIS
+* These may have baskets, which will add up to the sub-level catch weight
+
+***
+
+<a name="21"/>
+
+#### WM21: Actual Weight - Subsample
+
+This weight method is identical to Actual Weight - Whole Haul, except the observer does not sort the entire catch.  Instead, part of the catch is sorted, counted, and weighed, while the unsorted catch is weighed in bulk.  The below example demonstrates how a combination of Catch Grouping and Taxonomy can be used in a parent-child scenario.  The example also labels the "sorted" samples as single baskets, whether or not they are actually are "basketed" samples:
+
+```js
+{
+    // cs trip 38540, haul 4, catch 2 (THDS)
+    "catches": [
+        {
+            "type": "disp-wm-group",
+            "disposition": "Discarded",
+            "weightMethod": "Actual Weight - Subsample",
+            // "calculatedWeight": 81.45, // SUM(CIHLD CATCH WEIGHTS), for total groupings
+            "catchItems": [
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 2,
+                    //"calculatedWeight": 81.45,  // SUM(UNSORTED BASKET WEIGHT) + SUM(SORTED BASKET WEIGHT), only for specific catch
+                    "catchContent": {
+                        'type': 'catch-grouping',
+                        'code': 'THDS',
+                        'name': 'Thornyhead Unspecified',
+                    },
+                    'baskets':[  // equivalent to Catch Additional Baskets
+                        {
+                            "type": "unsorted-basket-full",
+                            "measuredWeight": 23.55
+                        },
+                        {
+                            "type": "unsorted-basket-full",
+                            "measuredWeight": 30.25
+                        },
+                        {
+                            "type": "unsorted-basket-full",
+                            "measuredWeight": 11.95
+                        }
+                    ],
+                    'children': [
+                        {
+                            "type": "wcgop-catch-new",
+                            "catchContent": {
+                                "type": "taxonomy-alias",
+                                "taxonomy": "Sebastolobus alascanus",
+                                "commonNames": ["Shortspine Thornyhead"],
+                            },
+                            "measuredWeight": 7,
+                            "measuredCount": 24
+                            "discardReason": "Market"
+                            
+                        },
+                        {
+                            "type": "wcgop-catch-new",
+                            "catchContent": {
+                                "type": "taxonomyAlias",
+                                "taxonomy": "Sebastolobus altivelis",
+                                "commonNames": ["Longspine Thornyhead"]
+                            },
+                            "measuredWeight": 8.7,
+                            "measuredCount": 49
+                        }
+                    ]        
+                }
+            ]
+        }
+    ]
+}
+```
 
 
-#### PHLB Length Weight Extrapolation
