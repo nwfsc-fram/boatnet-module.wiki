@@ -261,13 +261,8 @@ OTC - Retained is used when the observer is unable to sample effectively.  The o
                         "taxonomy": "Atheresthes stomias",
                         "commonNames": ["Arrowtooth Flounder"]
                     },
-                    "baskets": [
-                        {
-                            "type": "sorted-basket",
-                            "measuredWeight": 27.15,
-                            "measuredCount": 12
-                        }
-                    ]
+                    "measuredWeight: 27.15,
+                    "measuredCount": 12
                 },
                 {
                     "type": "wcgop-catch-new",
@@ -277,13 +272,8 @@ OTC - Retained is used when the observer is unable to sample effectively.  The o
                         "taxonomy": "Raja rhina",
                         "commonNames": ["Longnose Skate"]
                     },
-                    "baskets": [
-                        {
-                            "type": "sorted-basket",
-                            "measuredWeight": 1.35,
-                            "measuredCount": 1
-                        }
-                    ]
+                    "measuredWeight: 1.35,
+                    "measuredCount": 1
                 },
                 {
                     "type": "wcgop-catch-new",
@@ -293,13 +283,8 @@ OTC - Retained is used when the observer is unable to sample effectively.  The o
                         "taxonomy": "Merluccius productus",
                         "commonNames": ["Pacific Hake"]
                     },
-                    "baskets": [
-                        {
-                            "type": "sorted-basket",
-                            "measuredWeight": 1.3,
-                            "measuredCount": 1
-                        }
-                    ]
+                    "measuredWeight: 1.3,
+                    "measuredCount": 1
                 },
             ]
         }
