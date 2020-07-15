@@ -69,10 +69,12 @@ An abbreviated structure is as follows:
 }
 ```
 
-Current Decisions that need to be made:
+Current Outstanding Questions:
 * Should we store calculated values dependent on other values that may change?  How do we update these values if the parameters are updated?
+* Best way to report on calculated values, if we don't store them? Calculated/Expanded DW in Mongo?  Something else?
+* Do we need both sampleWeight, sampleCount, count, weight?  How many different weight/count attributes do we need at each level?
 * Should specimens --> dissections data be stored within the catch tree, or separately?
-* How do we report on total catch values? Data warehouse in Mongo?
+* Do old deactivated weight methods fit withhin new model?
 
 ***
 
