@@ -75,7 +75,7 @@ Current Outstanding Questions:
 * Do we need both sampleWeight, sampleCount, count, weight?  How many different weight/count attributes do we need at each level?
 * Should specimens --> dissections data be stored within the catch tree, or separately?
 * Do old deactivated weight methods fit withhin new model?
-
+* Are we getting rid of Mix/ZMIS?  Its still possible for an observer to do a visual estimate and not specify CC or species...
 ***
 
 <a name="tbl"/>
@@ -135,7 +135,7 @@ Deactivated
 <a name="3"/>
 
 #### WM3: Basket Weight Determination
-The BWD weight method uses "unsorted CATCH ADDITIONAL BASKETS" to calculate the weight of the catch.  This is confusing, as in most cases the catch category is species specific, or ZMIS is used and specific species are identified, so effectively these baskets are sorted.  For example, if ZMIS is used as a catch category in Oracle, species are identified, the catch additional baskets are assumed to consist of only the species specified...
+The BWD weight method uses CATCH ADDITIONAL BASKETS to calculate the weight of the catch.  The contents of these unsorted baskets are assumed to be specific to the catch category used.  In the example below, SABL is the category, which effectively means these baskets are sorted as Sablefish.  If ZMIS is used in Oracle, the contents are assumed to be whatever mixture of species are identified in the species compositions below. 
 ```js
 {
     // CS trip 40247, haul 1, catch 1 (SABL)
@@ -160,7 +160,7 @@ The BWD weight method uses "unsorted CATCH ADDITIONAL BASKETS" to calculate the 
                     //"partialBasketWeight": 56.85, //derived value
                     "baskets": [  // !!!NOTE: Catch Additional Basket Data appears to be only available for OPTECS-entered data!
                         {
-                            "type": "unsorted-basket-full",
+                            "type": "unsorted-basket-full",  // should this still be labeled as "sorted"?
                             "measuredWeight": 82.9,
                             "measuredCount": 32
                         },
