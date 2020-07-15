@@ -43,10 +43,10 @@ An abbreviated structure is as follows:
             "weightMethod": WeightMethod,
             "sampleRatio": number, // will be a decimal representing visual spatial sample ratio
             "expansionData": WcgopExpansion,  // not sure what this will hold
-            "calculatedWeight": Measurement,
-            "measuredWeight": Measurement,
-            "calculatedCount": number,
-            "measuredCount": number
+            "calculatedWeight": Measurement,  // necessary at this level?
+            "measuredWeight": Measurement,  // necessary at this level?  Maybe for OTC-Retained
+            "calculatedCount": number,  // necessary at this level?
+            "measuredCount": number  // necessary at this level?
             //...
             "catchItems": [  // sub-level array of catch docs
                 {
@@ -71,11 +71,13 @@ An abbreviated structure is as follows:
 
 Current Outstanding Questions:
 * Should we store calculated values dependent on other values that may change?  How do we update these values if the parameters are updated?
-* Best way to report on calculated values, if we don't store them? Calculated/Expanded DW in Mongo?  Something else?
+* Best way to report on calculated values, if we don't store them? Calculated/Expanded datastore in Mongo?  Something else?
+* Should DispWMGroup have weights?  Often this grouping will contain several species / catch groupings; storing weights here may not make sense...
 * Do we need both sampleWeight, sampleCount, count, weight?  How many different weight/count attributes do we need at each level?
 * Should specimens --> dissections data be stored within the catch tree, or separately?
 * Do old deactivated weight methods fit withhin new model?
 * Are we getting rid of Mix/ZMIS?  Its still possible for an observer to do a visual estimate and not specify CC or species...
+* Are there any catch weight methods that can't be calculated with the values inside the catch docs (e.g. retained weight for WM5)?
 ***
 
 <a name="tbl"/>
@@ -110,9 +112,8 @@ The following are the available weight methods and corresponding catch weight ca
 | Actual Weight - Subsample | 21 | = SUM(CATCH ITEM WEIGHTS) + SUM(BASKET WEIGHTS) | TRAWL | YES |
 
 
-*Need to determine how certain weight methods that use parameters like Observer Total Weight, retained etc will work within suggested design
-
 ***
+
 <a name="egs"/>
 
 ### Catch Examples Using Different Weight Methods
@@ -144,7 +145,7 @@ The BWD weight method uses CATCH ADDITIONAL BASKETS to calculate the weight of t
             "type": "disp-wm-group",
             "disposition": "Discarded",
             "weightMethod": "Basket Weight Determination",
-            "calculatedWeight": 1262.72, // sum of all catch item weights in array below, only one in this example
+            //"calculatedWeight": 1262.72, // sum of all catch item weights in array below
             "catchItems": [
                 {
                     "type": "wcgop-catch-new",
@@ -255,7 +256,7 @@ OTC - Retained is used when the observer is unable to sample effectively.  The o
             "weightMethod": "OTC - Retained",
             "measuredWeight": 4678.03,  // hoping this can be a direct entry by the observer
             "catchItems": [
-                { // there may be samples, but they do not contribute to catch weight
+                { // there may be samples, but they do not contribute to total catch weight calculation
                     "type": "wcgop-catch-new",
                     "catchNum": 1,
                     "catchContent": {
@@ -295,7 +296,7 @@ OTC - Retained is used when the observer is unable to sample effectively.  The o
 ```
 
 Open Questions:
-* can there be any other discard catch samples in a haul if this WM is present? need to investigate.
+* This WM is almost always the only discarded catch sample in a single haul when present; need to confirm...
 * If ZMIS is used, is the total catch weight applied to the species in SPECIES_COMP, or is a purely generic catch weight?  It's common to not have any species specified
 * We have OTC - Retained Catch records where disposition = Retained, doesn't seem to make sense...
 
@@ -379,7 +380,6 @@ Vessel estimates contain data taken straight from the vessel skipper or from the
             "type": "disp-wm-group",
             "disposition": "Retained",
             "weightMethod": "Vessel Estimate",
-            // "calculatedWeight": 150,
             "catchItems": [
                 {
                     "type": "wcgop-catch-new",
@@ -470,7 +470,7 @@ More commonly, observers may also take species compositions and record more gran
                         "commonNames": ["Sablefish", "Sablefish (Blackcod)"]
                     },
                     //"calculatedWeight": 2182.6,  // // = RECORDED FISH COUNT * AVG(WEIGHT PER FISH)
-                    //"measuredCount": 910,  // total count from observer
+                    "measuredCount": 910,  // total count from observer
                     "baskets": [
                         {
                             "type": "sorted-basket", 
@@ -659,7 +659,7 @@ Deactivated
 <a name="14"/>
 
 #### WM14: Visual Experience
-The Visual Experience method is a directly recorded estimate by the observer.  This method is used when the haul or individual animal is too large to sample, the haul is dumped overboard, for a retained IFQ rockfish species, or some other reason the observer cannot do a more specific sample.  Used for both Fixed Gear and Trawl.  Species compositions may exist, but are not used to calculate total catch weight.
+The Visual Experience method is a directly recorded estimate by the observer.  This method is used when the haul or individual organism is too large to sample, the haul is dumped overboard, for a retained IFQ rockfish species, or some other reason the observer cannot do a more specific sample.  Used for both Fixed Gear and Trawl.  Species compositions may exist, but are not used to calculate total catch weight.
 
 Fixed Gear:
 ```js
@@ -930,7 +930,6 @@ The visual spatial method allows the observer to split the entire trawl alley in
 }
 ```
 #### Open Questions
-* How do we store calculated weights?  Seems like we shouldn't store them, but up for debate...
 * Where should the ratio value be stored?  at the disp-wm grouping, or underneath?
 
 ***
