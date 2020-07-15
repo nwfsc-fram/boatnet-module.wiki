@@ -653,6 +653,99 @@ Deactivated
 <a name="13"/>
 
 #### WM13: Tally Sample
+Fixed gear weight method, seems like this is just as simple as counting and weighing all individual fish, sorted by species.  Not a lot of information in the WCGOP manual:
+
+```js
+{   // oa trip 42038, haul 2
+    "catches": [
+        {
+            "type": "disp-wm-group",
+            "disposition": "Discarded",
+            "weightMethod": "Tally Sample",
+            //"calculatedWeight": 10  // sum of item weights
+            "catchItems": [
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 2,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Sebastes melanops",
+                        "commonNames": ["Black Rockfish"]
+                    },
+                    "measuredWeight": 3,
+                    "measuredCount": 3,
+                    "discardReason": "Market"
+                },
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 2,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Hexagrammos decagrammus",
+                        "commonNames": ["Kelp Greenling"]
+                    },
+                    "measuredWeight": 4,
+                    "measuredCount": 3,
+                    "discardReason": "Market"
+                },
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 2,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Ophiodon elongatus",
+                        "commonNames": ["Lingcod"]
+                    },
+                    "measuredWeight": 3,
+                    "measuredCount": 2,
+                    "discardReason": "Market"
+                }
+            ]
+        },
+        {
+            "type": "disp-wm-group",
+            "disposition": "Retained",
+            "weightMethod": "Tally Sample",
+            //"calculatedWeight": 170.1  // sum of item weights
+            "catchItems": [
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 1,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Sebastes melanops",
+                        "commonNames": ["Black Rockfish"]
+                    },
+                    "measuredWeight": 135.1,
+                    "measuredCount": 56
+                },
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 1,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Hexagrammos decagrammus",
+                        "commonNames": ["Kelp Greenling"]
+                    },
+                    "measuredWeight": 2,
+                    "measuredCount": 1
+                },
+                {
+                    "type": "wcgop-catch-new",
+                    "catchNum": 1,
+                    "catchContent": {
+                        "type": "taxonomy-alias",
+                        "taxonomy": "Ophiodon elongatus",
+                        "commonNames": ["Lingcod"]
+                    },
+                    "measuredWeight": 33,
+                    "measuredCount": 3
+                }
+            ]
+        }
+    ]
+}
+```
 
 ***
 
