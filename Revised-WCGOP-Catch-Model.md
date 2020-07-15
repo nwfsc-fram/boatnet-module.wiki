@@ -1194,7 +1194,7 @@ Other Notes
 
 #### WM21: Actual Weight - Subsample
 
-This weight method is identical to Actual Weight - Whole Haul, except the observer does not sort the entire catch.  Instead, part of the catch is sorted, counted, and weighed, while the unsorted catch is weighed in bulk.  The below example demonstrates how a combination of Catch Grouping and Taxonomy can be used in a parent-child scenario.  The example also labels the "sorted" samples as single baskets, whether or not they are actually are "basketed" samples:
+This weight method is identical to Actual Weight - Whole Haul, except the observer does not sort the entire catch.  Instead, part of the catch is sorted, counted, and weighed, while the unsorted catch is weighed in bulk.  The below example demonstrates how a combination of Catch Grouping and Taxonomy can be used in a parent-child scenario:
 
 ```js
 {
