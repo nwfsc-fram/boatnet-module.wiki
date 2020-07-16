@@ -161,66 +161,84 @@ The BWD weight method uses CATCH ADDITIONAL BASKETS to calculate the weight of t
                     //"partialBasketWeight": 56.85, //derived value
                     "baskets": [  // !!!NOTE: Catch Additional Basket Data appears to be only available for OPTECS-entered data!
                         {
-                            "type": "unsorted-basket-full",  // should this still be labeled as "sorted"?
+                            "type": "basket",  // should this still be labeled as "sorted"?
                             "measuredWeight": 82.9,
-                            "measuredCount": 32
+                            "measuredCount": 32,
+                            "isPartial": false
                         },
                         {
-                            "basketType": "unsorted-basket-full",
+                            "type": "basket",
                             "measuredWeight": 58.85,
-                            "measuredCount": 18
+                            "measuredCount": 18,
+                            "isPartial": false
                         },
                         {
-                            "basketType": "unsorted-basket-full",
+                            "type": "basket",
                             "measuredWeight": 71.05,
-                            "measuredCount": 28
+                            "measuredCount": 28,
+                            "isPartial": false
                         },
                         {
-                            "basketType": "unsorted-basket-partial",
+                            "type": "basket",
                             "measuredWeight": 56.85,
-                            "measuredCount": 24
+                            "measuredCount": 24,
+                            "isPartial": true
                         },
                         {
-                            "basketType": "unsorted-basket-full",
+                            "type": "basket",
+                            "isPartial": false
                         },
                         {
-                            "basketType": "unsorted-basket-full",
+                            "type": "basket",
+                            "isPartial": false
                         },
                         {
-                            "basketType": "unsorted-basket-full",
+                            "type": "basket",
+                            "isPartial": false
                         },
                         {
-                            "basketType": "unsorted-basket-full",
+                            "type": "basket",
+                            "isPartial": false
                         },
                         {
-                            "basketType": "unsorted-basket-full",
+                            "type": "basket",
+                            "isPartial": false
                         },
                         {
-                            "basketType": "unsorted-basket-full",
+                            "type": "basket",
+                            "isPartial": false
                         },
                         {
-                            "basketType": "unsorted-basket-full",
+                            "type": "basket",
+                            "isPartial": false
                         },
                         {
-                            "basketType": "unsorted-basket-full",
+                            "type": "basket",
+                            "isPartial": false
                         },
                         {
-                            "basketType": "unsorted-basket-full",
+                            "type": "basket",
+                            "isPartial": false
                         },
                         {
-                            "basketType": "unsorted-basket-full",
+                            "type": "basket",
+                            "isPartial": false
                         },
                         {
-                            "basketType": "unsorted-basket-full",
+                            "type": "basket",
+                            "isPartial": false
                         },
                         {
-                            "basketType": "unsorted-basket-full",
+                            "type": "basket",
+                            "isPartial": false
                         },
                         {
-                            "basketType": "unsorted-basket-full",
+                            "type": "basket",
+                            "isPartial": false
                         },
                         {
-                            "basketType": "unsorted-basket-full",
+                            "type": "basket",
+                            "isPartial": false
                         }
                     ],
                     "discardReason": "Market"
@@ -473,34 +491,41 @@ More commonly, observers may also take species compositions and record more gran
                     "measuredCount": 910,  // total count from observer
                     "baskets": [
                         {
-                            "type": "sorted-basket", 
+                            "type": "basket", 
                             "measuredWeight": 51.5,
-                            "measuredCount": 20
+                            "measuredCount": 20,
+                            "isPartial": false
+
                         },
                         {
-                            "type": "sorted-basket", 
+                            "type": "basket", 
                             "measuredWeight": 59.1,
-                            "measuredCount": 30
+                            "measuredCount": 30,
+                            "isPartial": false
                         },
                         {
-                            "type": "sorted-basket",
+                            "type": "basket",
                             "measuredWeight": 50.9,
-                            "measuredCount": 21
+                            "measuredCount": 21,
+                            "isPartial": false
                         },
                         {
-                            "type": "sorted-basket",  
+                            "type": "basket",  
                             "measuredWeight": 51.7, 
-                            "measuredCount": 20 
+                            "measuredCount": 20,
+                            "isPartial": false
                         },
                         {
-                            "type": "sorted-basket",  
+                            "type": "basket",  
                             "measuredWeight": 38.5,
-                            "measuredCount": 14
+                            "measuredCount": 14,
+                            "isPartial": false
                         },
                         {
-                            "type": "sorted-basket",  
+                            "type": "basket",  
                             "measuredWeight": 60.1, 
-                            "measuredCount": 25 
+                            "measuredCount": 25,
+                            "isPartial": false
                         },
                     ],
                     "discardReason": "Market"
@@ -517,19 +542,22 @@ More commonly, observers may also take species compositions and record more gran
                     "measuredCount": 576,
                     "baskets": [
                         {
-                            "type": "sorted-basket",  // made these baskets up as an example
+                            "type": "basket",  // made these baskets up as an example
                             "measuredWeight": 23.1, // made up number,
-                            "measuredCount": 17 // made up number
+                            "measuredCount": 17 // made up number,
+                            "isPartial": false
                         },
                         {
-                            "type": "sorted-basket",  // made these baskets up as an example
+                            "type": "basket",  // made these baskets up as an example
                             "measuredWeight": 44.4, // made up number,
-                            "measuredCount": 39 // made up number
+                            "measuredCount": 39 // made up number,
+                            "isPartial": false
                         },
                         {
-                            "type": "sorted-basket",  // made these baskets up as an example
+                            "type": "basket",  // made these baskets up as an example
                             "measuredWeight": 8.6, // made up number,
-                            "measuredCount": 8 // made up number
+                            "measuredCount": 8 // made up number,
+                            "isPartial": false
                         }
                     ],
                     "discardReason": "Market"
@@ -876,13 +904,15 @@ The visual spatial method allows the observer to split the entire trawl alley in
                     "discardReason": "Market",
                     "baskets": [
                         {
-                            "type": "sorted-basket",
+                            "type": "basket",
                             "measuredWeight": 62.4,
-                            "measuredCount": 33
+                            "measuredCount": 33,
+                            "isPartial": false
                         },
                         {
-                            "type": "sorted-basket",
+                            "type": "basket",
                             "measuredWeight": 42.55,
+                            "isPartial": false
                         },
                     ]
                 },
@@ -902,21 +932,25 @@ The visual spatial method allows the observer to split the entire trawl alley in
                     "discardReason": "Market",
                     "baskets": [
                         {
-                            "type": "sorted-basket",
+                            "type": "basket",
                             "measuredWeight": 62.85,
-                            "measuredCount": 46
+                            "measuredCount": 46,
+                            "isPartial": false
                         },
                         {
-                            "type": "sorted-basket",
+                            "type": "basket",
                             "measuredWeight": 59.05,
+                            "isPartial": false
                         },
                         {
-                            "type": "sorted-basket",
+                            "type": "basket",
                             "weight": 57.85,
+                            "isPartial": false
                         },
                         {
-                            "type": "sorted-basket",
+                            "type": "basket",
                             "weight": 31.9,
+                            "isPartial": false
                         },
                     ]
                 },
@@ -931,8 +965,9 @@ The visual spatial method allows the observer to split the entire trawl alley in
                     "catchContent": {
                         "type": "taxonomy-alias",
                         "taxonomy": "Anoplopoma fimbria",
-                        "commonNames": ["Sablefish"]
+                        "commonNames": ["Sablefish", "Sablefish (Blackcod)"]
                     },
+                    "aliasSelected": "Sablefish (Blackcod)",
                     "discardReason": "Market",
                     "baskets": [
                         {
@@ -954,16 +989,19 @@ The visual spatial method allows the observer to split the entire trawl alley in
                         "taxonomy": "Atheresthes stomias",
                         "commonNames": ["Arrowtooth Flounder"]
                     },
+                    "aliasSelected": "Arrowtooth Flounder",
                     "discardReason": "Market",
                     "baskets": [
                         {
-                            "type": "sorted-basket",
+                            "type": "basket",
                             "measuredWeight": 64.1,
-                            "measuredCount": 27
+                            "measuredCount": 27,
+                            "isPartial": false
                         },
                         {
-                            "type": "sorted-basket",
-                            "measuredWeight": 52.85
+                            "type": "basket",
+                            "measuredWeight": 52.85,
+                            "isPartial": false
                         }
                     ]
                 },
@@ -979,12 +1017,14 @@ The visual spatial method allows the observer to split the entire trawl alley in
                         "taxonomy": "Hydrolagus colliei",
                         "commonNames": ["Spotted Ratfish"]
                     },
+                    "aliasSelected": "Spotted Ratfish",
                     "discardReason": "Market",
                     "baskets": [
                         {
-                            "type": "sorted-basket",
+                            "type": "basket",
                             "measuredWeight": 28.05,
-                            "measuredCount": 20
+                            "measuredCount": 20,
+                            "isPartial": false
                         }
                     ]
                 },
@@ -1000,20 +1040,24 @@ The visual spatial method allows the observer to split the entire trawl alley in
                         "taxonomy": "Sebastes crameri",
                         "commonNames": ["Darkblotched Rockfish"]
                     },
+                    "aliasSelected": "Darkblotched Rockfish",
                     "discardReason": "Market",
                     "baskets": [
                         {
-                            "type": "sorted-basket",
+                            "type": "basket",
                             "measuredWeight": 64.5,
-                            "measuredCount": 41
+                            "measuredCount": 41,
+                            "isPartial": false
                         },
                         {
-                            "type": "sorted-basket",
-                            "measuredWeight": 59.25
+                            "type": "basket",
+                            "measuredWeight": 59.25,
+                            "isPartial": false
                         },
                         {
-                            "type": "sorted-basket",
-                            "measuredWeight": 37.5
+                            "type": "basket",
+                            "measuredWeight": 37.5,
+                            "isPartial": false
                         }
                     ]
                 },
@@ -1062,6 +1106,7 @@ WM 19 is identical to to WM 9, except is used when the observer is unable to len
                         "taxonomy": "Hippoglossus stenolepis",
                         "commonNames": ["Pacific Halibut"]
                     },
+                    "aliasSelected": "Pacific Halibut"
                     "discardReason": "Regulation",
                     "measuredCount": 9,
                     "specimens": [
@@ -1129,6 +1174,7 @@ This weight method is used primarily with the ZMIS Catch Category in the legacy 
                         "taxonomy": "Squalus suckleyi",
                         "commonNames": ["Pacific Spiny Dogfish"]
                     },
+                    ,aliasSelected: "Pacific Spiny Dogfish"
                     "measuredWeight": 139.45,
                     "measuredCount": 15,
                     //"avgWeight": 9.3 //derived value, should we store this?
@@ -1142,6 +1188,7 @@ This weight method is used primarily with the ZMIS Catch Category in the legacy 
                         "taxonomy": "Merluccius productus",
                         "commonNames": ["Pacific Hake"]
                     },
+                    ,aliasSelected: "Pacific Hake"
                     "measuredWeight": 3.05,
                     "measuredCount": 1,
                     "avgWeight": 3.05 //derived value, should we store this?
@@ -1155,19 +1202,22 @@ This weight method is used primarily with the ZMIS Catch Category in the legacy 
                         "taxonomy": "Bathyraja kincaidii",
                         "commonNames": ["Sandpaper Skate"]
                     },
+                    ,aliasSelected: "Sandpaper Skate"
                     // "calculatedWeight": 33.6,  // sum of basket wts
                     // "calculatedCount": 15, // derived here using fish avg weight, = 33.6 / 2.22
                     // "avgWeight": 2.22, // comes from first basket, = 25.6 / 12
                     "baskets": [
                         {
-                            "type": "sorted-basket",  // made these baskets up as an example
+                            "type": "basket",  // made these baskets up as an example
                             "measuredWeight": 25.6, // made up number,
-                            "measuredCount": 12 // made up number
+                            "measuredCount": 12 // made up number,
+                            "isPartial": false
                         },
                         {
-                            "type": "sorted-basket",
+                            "type": "basket",
                             "measuredWeight": 8.2
-                            // basket count was not collected
+                            // basket count was not collected,
+                            "isPartial": false
                         }
                     ],
                     "discardReason": "Market"
@@ -1217,16 +1267,19 @@ This weight method is identical to Actual Weight - Whole Haul, except the observ
                     },
                     'baskets':[  // equivalent to Catch Additional Baskets
                         {
-                            "type": "unsorted-basket-full",
-                            "measuredWeight": 23.55
+                            "type": "basket",
+                            "measuredWeight": 23.55,
+                            "isPartial": false
                         },
                         {
-                            "type": "unsorted-basket-full",
-                            "measuredWeight": 30.25
+                            "type": "basket",
+                            "measuredWeight": 30.25,
+                            "isPartial": false
                         },
                         {
-                            "type": "unsorted-basket-full",
-                            "measuredWeight": 11.95
+                            "type": "basket",
+                            "measuredWeight": 11.95,
+                            "isPartial": false
                         }
                     ],
                     'children': [
@@ -1237,6 +1290,7 @@ This weight method is identical to Actual Weight - Whole Haul, except the observ
                                 "taxonomy": "Sebastolobus alascanus",
                                 "commonNames": ["Shortspine Thornyhead"],
                             },
+                            ,aliasSelected: "Shortspine Thornyhead"
                             "measuredWeight": 7,
                             "measuredCount": 24
                             "discardReason": "Market"
@@ -1249,6 +1303,7 @@ This weight method is identical to Actual Weight - Whole Haul, except the observ
                                 "taxonomy": "Sebastolobus altivelis",
                                 "commonNames": ["Longspine Thornyhead"]
                             },
+                            ,aliasSelected: "Longspine Thornyhead"
                             "measuredWeight": 8.7,
                             "measuredCount": 49
                         }
