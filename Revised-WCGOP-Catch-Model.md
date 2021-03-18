@@ -69,12 +69,14 @@ An abbreviated structure is as follows:
 }
 ```
 
-Current Outstanding Questions:
-* Should we store calculated values dependent on other values that may change?  How do we update these values if the parameters are updated?
-* Best way to report on calculated values, if we don't store them? Calculated/Expanded datastore in Mongo?  Something else?
+#### Storing Calculated Values
+Currently the decision has been made to store calculated values in addition to actual measured values taken by the observer.  In past applications, Observers have done calculations by hand or the calculations have been handled programmatically through the app, without recording important pieces of the said calculation.  Storing calculated values and all inputs will allow us to retrace how all values were derived and improve debugging, data quality, reporting etc.
+
+Consequently, updates to calculation inputs must coincide with updates to the related derived data, and vice versa. Auto-updating all related data will be handled by the client/app accessing the data, or some form of a calculation engine/database trigger.
+
+#### Current Outstanding Questions:
 * Should DispWMGroup have weights?  Often this grouping will contain several species / catch groupings; storing weights here may not make sense...
 * Do we need both sampleWeight, sampleCount, count, weight?  How many different weight/count attributes do we need at each level?
-* Should specimens --> dissections data be stored within the catch tree, or separately?
 * Do old deactivated weight methods fit withhin new model?
 * Are we getting rid of Mix/ZMIS?  Its still possible for an observer to do a visual estimate and not specify CC or species...
 * Are there any catch weight methods that can't be calculated with the values inside the catch docs (e.g. retained weight for WM5)?
