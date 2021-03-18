@@ -39,21 +39,17 @@ An abbreviated structure is as follows:
     "catches": [ // parent array of catch docs
         {
             "type": "disp-wm-group",  // disposition & weight method grouping
-            "disposition": CatchDisposition,
-            "weightMethod": WeightMethod,
-            "sampleRatio": number, // will be a decimal representing visual spatial sample ratio
-            "expansionData": WcgopExpansion,  // not sure what this will hold
-            "calculatedWeight": Measurement,  // necessary at this level?
-            "measuredWeight": Measurement,  // necessary at this level?  Maybe for OTC-Retained
-            "calculatedCount": number,  // necessary at this level?
-            "measuredCount": number  // necessary at this level?
+            "disposition": CatchDisposition,  // retained or discarded
+            "weightMethod": WeightMethod,  // sampling method used; store description of calculation in here?
+            "totalWeight": Measurement  // sum of all calculated weights for child catch items; multi-species; necessary?
+            "totalCount": Measurement  // sum of all calculated counts for child catch items; multi-species; necessary?
             //...
             "catchItems": [  // sub-level array of catch docs
                 {
                     "type": "wcgop-catch-new",
-                    "catchContent": CatchContent
+                    "catchContent": CatchContent  // indicates the species or taxonomic group of interest
                     "catchNum": 1,
-                    "discardReason": WcgopDiscardReason,
+                    "discardReason": WcgopDiscardReason,  // market value, drop-off, predated etc
                     "measuredWeight": Measurement,  // direct entry from observer, not dependent on other params
                     "calculatedWeight": Measurement,  // derived using WM equation from other values, may not store...
                     "measuredCount": number,  // direct fish count from observer
@@ -61,7 +57,7 @@ An abbreviated structure is as follows:
                     "baskets": Basket[],  // may be sorted (species specific) or unsorted (Catch Additional Baskets)
                     "specimens": Specimen[],  // only PHLB specimens contribute to catch weights
                     "children": WcgopCatchNew[] // when a catch grouping is used, and has species-specific samples as children
-                },
+                }
                 //...
             ]
         }
@@ -147,7 +143,7 @@ The BWD weight method uses CATCH ADDITIONAL BASKETS to calculate the weight of t
             "type": "disp-wm-group",
             "disposition": "Discarded",
             "weightMethod": "Basket Weight Determination",
-            //"calculatedWeight": 1262.72, // sum of all catch item weights in array below
+            "totalWeight": 1262.72, // sum of all catch item weights in array below
             "catchItems": [
                 {
                     "type": "wcgop-catch-new",
@@ -157,9 +153,9 @@ The BWD weight method uses CATCH ADDITIONAL BASKETS to calculate the weight of t
                         "taxonomy": "Anoplopoma fimbria",
                         "commonNames": ["Sablefish", "Sablefish (Blackcod)"]
                     },
-                    //"calculatedWeight": 1262.72  // = 17 (full basket count) * 70.93333333 (avg full basket wt) + 56.85 (partial basket wt)
-                    //"fullBasketCount": 17,  //derived value
-                    //"avgFullBasketWeight": 70.93, //derived value
+                    "calculatedWeight": 1262.72  // = 17 (full basket count) * 70.93333333 (avg full basket wt) + 56.85 (partial basket wt)
+                    "fullBasketCount": 17,  //derived value
+                    "avgFullBasketWeight": 70.93, //derived value
                     //"partialBasketWeight": 56.85, //derived value
                     "baskets": [  // !!!NOTE: Catch Additional Basket Data appears to be only available for OPTECS-entered data!
                         {
