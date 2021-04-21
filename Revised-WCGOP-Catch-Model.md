@@ -22,7 +22,8 @@
 * [WM17: Visual Baskets](#17)        
 * [WM19: PHLB Length/Weight Extrapolation](#19)    
 * [WM20: Actual Weight - Whole Haul](#20)    
-* [WM21: Actual Weight - Subsample](#21)    
+* [WM21: Actual Weight - Subsample](#21)
+* [Catch Model V3?](#22)
 
 <a name="summary"/>
 
@@ -1312,5 +1313,199 @@ This weight method is identical to Actual Weight - Whole Haul, except the observ
     ]
 }
 ```
+<a name="22"/>
+
+### Catch Version 3?
+I'm curious about why we've decided to use weight method and disposition as a parent grouping for our catch structure.  Not to say that our approach there is incorrect, but I don't have a good answer for why the data has been structure in this manner.  Assuming the observers are not changing how they collect their data when we switch to a NoSQL system, grouping by disposition and weight method seems somewhat counterintuitive.  For example, an observer might (I think) switch back and forth between weight methods as they work through sampling a given haul, meaning you might group catch #1, start a new group with catch #2, then regroup catch #3 with #1 if they had the same values.  A more linear modeling approach might be to throw out the disposition-weight method grouping, and instead label each catch sample with whatever values it has as the samples are collected.  This results in repeating subdocuments, but I think we're ok to do so with NoSQL.
+
+Example below:
+
+#### Existing Grouped Structure (Abbreviated):
+```js
+{
+    type: 'operation';
+    catches: [
+        {
+            type: 'disp-wm-group', // everything grouped under this parent
+            disposition: 'Discarded',
+            weightMethod: 'Actual Weight - Whole Haul', // observer weighs everything
+            catchItems: [
+                {
+                    type: 'wcgop-catch',
+                    catchNum: 1,
+                    catchContent: {
+                        taxonomyAlias: {
+                            // abbreviated version
+                            commonNames: ['Sablefish', 'Black Cod'],
+                            taxonomy: 'Anoplopoma fimbria',
+                        },
+                    },
+                    weight: 20, // could be split out into sorted baskets array here too
+                    count: 15,
+                },
+                {
+                    type: 'wcgop-catch',
+                    catchNum: 3,
+                    catchContent: {
+                        taxonomyAlias: {
+                            // abbreviated version
+                            commonNames: ['Canary Rockfish'],
+                            taxonomy: 'Sebastes pinniger',
+                        },
+                    },
+                    weight: 10,
+                    count: 3,
+                },
+            ],
+        },
+        {
+            type: 'disp-wm-group',
+            disposition: 'Discarded',
+            weightMethod: 'Actual Weight - Subsample',
+            catchItems: [
+                {
+                    type: 'wcgop-catch',
+                    catchNum: 2,
+                    catchContent: {unsorted: true},  // observer cant sort everything, so weighs mixed species together
+                    baskets: [
+                        // we know this is UNSORTED because of the catch content here
+                        {
+                            count: 10,
+                            weight: 15,
+                        },
+                        {
+                            count: 2,
+                            weight: 4,
+                            isPartial: true, // flag if observer doesn't fill up last basket
+                        },
+                    ],
+                    children: [
+                        {
+                            type: 'wcgop-catch',
+                            catchContent: {
+                                taxonomyAlias: {
+                                    // abbreviated version
+                                    commonName: ['Arrowtooth Flounder'],
+                                    taxonomy: 'Atheresthes stomias',
+                                },
+                            },
+                            baskets: [
+                                // we know this is SORTED because of catch content here
+                                {
+                                    count: 10,
+                                    weight: 10,
+                                },
+                            ],
+                        },
+                    ],
+                },
+            ],
+        },
+    ];
+}
+```
+
+#### Possible Ungrouped Structure:
+```js
+{
+    type: 'operation';
+    catches: [
+        {
+            type: 'wcgop-catch',
+            catchNum: 1,
+            disposition: 'Discarded',
+            weightMethod: 'Actual Weight - Whole Haul',
+            catchContent: {
+                taxonomyAlias: {
+                    // abbreviated version
+                    commonNames: ['Sablefish', 'Black Cod'],
+                    taxonomy: 'Anoplopoma fimbria',
+                },
+            },
+            weight: 20, // could be split out into sorted baskets array here too
+            count: 15,
+        },
+        {
+            type: 'wcgop-catch',
+            catchNum: 2,
+            disposition: 'Discarded',
+            weightMethod: 'Actual Weight - Subsample',
+            catchContent: {unsorted: true},  // observer cant sort everything, so weighs mixed species together
+            baskets: [
+                // we know this is UNSORTED because of the catch content here
+                {
+                    count: 10,
+                    weight: 15,
+                },
+                {
+                    count: 2,
+                    weight: 4,
+                    isPartial: true, // flag if observer doesn't fill up last basket
+                },
+            ],
+            subsamples: [
+                {
+                    type: 'wcgop-catch',
+                    catchContent: {
+                        taxonomyAlias: {
+                            // abbreviated version
+                            commonName: ['Arrowtooth Flounder'],
+                            taxonomy: 'Atheresthes stomias',
+                        },
+                    },
+                    baskets: [
+                        // we know this is SORTED because of catch content here
+                        {
+                            count: 10,
+                            weight: 10,
+                        },
+                    ],
+                },
+                {
+                    type: 'wcgop-catch',
+                    catchContent: {
+                        taxonomyAlias: {
+                            // abbreviated version
+                            commonName: ['Eulachon'],
+                            taxonomy: 'Thaleichthys pacificus',
+                        },
+                    },
+                    baskets: [
+                        // we know this is SORTED because of catch content here
+                        {
+                            count: 30,
+                            weight: 25,
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            type: 'wcgop-catch',
+            catchNum: 3,
+            disposition: 'Discarded',
+            weightMethod: 'Actual Weight - Whole Haul',
+            catchContent: {
+                taxonomyAlias: {
+                    // abbreviated version
+                    commonNames: ['Canary Rockfish'],
+                    taxonomy: 'Sebastes pinniger',
+                },
+            },
+            weight: 10, // could be split out into sorted baskets array here too
+            count: 3,
+        }
+    ];
+}
+```
+
+#### Other thoughts:
+We'd talked about refining the naming convention (e.g. getting rid of the type: disp-wm-group doc name).  With the ungrouped suggestion above, wondering if we can do one of two things, where we maintain our recursive structure that has at most two levels:
+1. Refer to the top-level operations array as "catches" containing an array of "subCatches"
+2. Refer to the top-level operations array as "samples" containing an array of "subSamples"
+
+The recursive array is still useful, as either the catch or sub-catch may contain baskets, catch content, dissections, etc... (sub-catch would never have disposition or weight method, however).
+
+
 
 
