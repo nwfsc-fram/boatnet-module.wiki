@@ -1,5 +1,5 @@
 ### Table of Contents  
-[Summary](#summary)
+[Summary](#summary)   
 [Design Considerations](#designconsiderations)    
 [Summary Table](#tbl)    
 [WM Examples](#egs)
@@ -78,6 +78,7 @@ The decision to create a top level grouping document containing disposition and 
 The naming of existing interfaces could be improved to be more intuitive.  Referring to anything as a "Catch Category" may be off limits due to its negative connotations from previous data structures.  
 
 Current format is as follows:
+```js
 DispWMGroup {
     ...
     WcgopCatches[
@@ -87,9 +88,10 @@ DispWMGroup {
         }
     ]
 }
+```
 
 Suggestions?
-
+```js
 WcgopCatch {
     ...
     CatchSamples[
@@ -99,7 +101,7 @@ WcgopCatch {
         }
     ]
 }
-
+```
 
 #### Storing Calculated Values
 Currently the decision has been made to store calculated values in addition to actual measured values taken by the observer.  In past applications, Observers have done calculations by hand or the calculations have been handled programmatically through the app, without recording important pieces of the said calculation.  Storing calculated values and all inputs will allow us to retrace how all values were derived and improve debugging, data quality, reporting etc.
