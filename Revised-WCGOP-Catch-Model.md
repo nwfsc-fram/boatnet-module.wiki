@@ -1,5 +1,6 @@
 ### Table of Contents  
-[Summary](#summary)    
+[Summary](#summary)
+[Design Considerations](#designconsiderations)    
 [Summary Table](#tbl)    
 [WM Examples](#egs)
 * [WM1: Actual Weight](#1)    
@@ -65,6 +66,40 @@ An abbreviated structure is as follows:
     ]
 }
 ```
+
+<a name="designconsiderations"/>
+
+### Design Considerations
+
+#### Disposition-WeightMethod Grouping
+The decision to create a top level grouping document containing disposition and weight method was decided in largely to reflect an observer's typical data collection workflow.  This workflow often involves separating out fish based on their disposition (Discarded/Retained) and how they will be measured (weight method).
+
+#### Naming Conventions
+The naming of existing interfaces could be improved to be more intuitive.  Referring to anything as a "Catch Category" may be off limits due to its negative connotations from previous data structures.  
+
+Current format is as follows:
+DispWMGroup {
+    ...
+    WcgopCatches[
+        ...
+        {
+            WcgopCatches[]
+        }
+    ]
+}
+
+Suggestions?
+
+WcgopCatch {
+    ...
+    CatchSamples[
+        ...
+        {
+            CatchSamples[]
+        }
+    ]
+}
+
 
 #### Storing Calculated Values
 Currently the decision has been made to store calculated values in addition to actual measured values taken by the observer.  In past applications, Observers have done calculations by hand or the calculations have been handled programmatically through the app, without recording important pieces of the said calculation.  Storing calculated values and all inputs will allow us to retrace how all values were derived and improve debugging, data quality, reporting etc.
@@ -1498,13 +1533,6 @@ Example below:
     ];
 }
 ```
-
-#### Other thoughts:
-We'd talked about refining the naming convention (e.g. getting rid of the type: disp-wm-group doc name).  With the ungrouped suggestion above, wondering if we can do one of two things, where we maintain our recursive structure that has at most two levels:
-1. Refer to the top-level operations array as "catches" containing an array of "subCatches"
-2. Refer to the top-level operations array as "samples" containing an array of "subSamples"
-
-The recursive array is still useful, as either the catch or sub-catch may contain baskets, catch content, dissections, etc... (sub-catch would never have disposition or weight method, however).
 
 
 
